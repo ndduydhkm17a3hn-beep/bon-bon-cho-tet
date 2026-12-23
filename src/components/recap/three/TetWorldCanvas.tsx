@@ -40,12 +40,18 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
+interface LookOffset {
+  yaw: number;
+  pitch: number;
+}
+
 interface CameraRigProps {
   curve: THREE.CatmullRomCurve3;
   entered: boolean;
   era: "2026" | "2027";
   progressRef: React.MutableRefObject<number>;
   velocityRef: React.MutableRefObject<number>;
+  lookOffsetRef: React.MutableRefObject<LookOffset>;
   reducedMotion: boolean;
 }
 
@@ -55,12 +61,13 @@ function CameraRig({
   era,
   progressRef,
   velocityRef,
+  lookOffsetRef,
   reducedMotion,
 }: CameraRigProps) {
   const { camera } = useThree();
   const initializedRef = useRef(false);
 
-  // Pre-allocated scratch vectors — ZERO allocations inside useFrame
+  // Pre-allocated scratch vectors & quaternions — ZERO allocations inside useFrame
   const scratch = useMemo(
     () => ({
       up: new THREE.Vector3(0, 1, 0),
@@ -77,6 +84,12 @@ function CameraRig({
       desiredPos: new THREE.Vector3(),
       desiredLook: new THREE.Vector3(),
       currentLook: new THREE.Vector3(),
+      lookDir: new THREE.Vector3(),
+      lookRight: new THREE.Vector3(),
+      yawQuat: new THREE.Quaternion(),
+      pitchQuat: new THREE.Quaternion(),
+      smoothYaw: 0,
+      smoothPitch: 0,
     }),
     []
   );
@@ -145,72 +158,76 @@ function CameraRig({
         ? 0
         : Math.min(1.4, Math.abs(velocityRef.current) * 0.07);
 
-      // Smooth Act transition weights along t:
-      // Act I (0.02..0.27): Low immersive colonnade glide
-      // Act II (0.27..0.50): Right-side framing looking diagonally left over Biển Đông & Dragon
-      // Act III (0.50..0.74): Left-side framing looking diagonally right over Shophouses, Citadel, Mountains & Chim Lạc
-      // Act IV (0.74..0.97): Rising cinematic crane shot revealing Trống Đồng Plaza & 36m Pleated Golden Fan
+      // Smooth Act transition weights along t with spacious elevated framing
       const w12 = smoothstep(0.24, 0.31, t);
       const w23 = smoothstep(0.47, 0.54, t);
       const w34 = smoothstep(0.71, 0.78, t);
       const wCrane = smoothstep(0.74, 0.97, t);
 
-      // Blend camera rig parameters cleanly across Acts I -> II -> III -> IV
-      let backDist = THREE.MathUtils.lerp(7.4, 8.6, w12);
-      backDist = THREE.MathUtils.lerp(backDist, 8.5, w23);
+      // Dampen forced Act side-swing when user is actively looking around
+      const userLookActivity = Math.min(
+        1,
+        (Math.abs(lookOffsetRef.current.yaw) +
+          Math.abs(lookOffsetRef.current.pitch)) *
+          2.2
+      );
+      const autoSwingScale = 1 - userLookActivity * 0.78;
+
+      // Spacious elevated driving camera (height +4.5..5.2m, distance 9.5..11.5m)
+      let backDist = THREE.MathUtils.lerp(9.6, 10.8, w12);
+      backDist = THREE.MathUtils.lerp(backDist, 10.6, w23);
       backDist = THREE.MathUtils.lerp(
         backDist,
-        THREE.MathUtils.lerp(8.4, 14.5, wCrane),
+        THREE.MathUtils.lerp(11.0, 14.8, wCrane),
         w34
       );
 
-      let sideOffset = THREE.MathUtils.lerp(0.0, 2.4, w12);
-      sideOffset = THREE.MathUtils.lerp(sideOffset, -2.3, w23);
-      sideOffset = THREE.MathUtils.lerp(sideOffset, 0.0, w34);
+      let sideOffset = THREE.MathUtils.lerp(0.0, 1.5, w12);
+      sideOffset = THREE.MathUtils.lerp(sideOffset, -1.4, w23);
+      sideOffset = THREE.MathUtils.lerp(sideOffset, 0.0, w34) * autoSwingScale;
 
-      let camHeight = THREE.MathUtils.lerp(2.65, 3.7, w12);
-      camHeight = THREE.MathUtils.lerp(camHeight, 3.5, w23);
+      let camHeight = THREE.MathUtils.lerp(4.5, 5.1, w12);
+      camHeight = THREE.MathUtils.lerp(camHeight, 4.9, w23);
       camHeight = THREE.MathUtils.lerp(
         camHeight,
-        THREE.MathUtils.lerp(3.6, 5.8, wCrane),
+        THREE.MathUtils.lerp(5.0, 5.8, wCrane),
         w34
       );
 
-      let lookAhead = THREE.MathUtils.lerp(12.5, 11.2, w12);
-      lookAhead = THREE.MathUtils.lerp(lookAhead, 11.5, w23);
+      let lookAhead = THREE.MathUtils.lerp(14.5, 13.5, w12);
+      lookAhead = THREE.MathUtils.lerp(lookAhead, 13.5, w23);
       lookAhead = THREE.MathUtils.lerp(
         lookAhead,
-        THREE.MathUtils.lerp(11.0, 14.0, wCrane),
+        THREE.MathUtils.lerp(13.0, 14.5, wCrane),
         w34
       );
 
-      let lookSide = THREE.MathUtils.lerp(-0.35, -2.6, w12);
-      lookSide = THREE.MathUtils.lerp(lookSide, 2.6, w23);
-      lookSide = THREE.MathUtils.lerp(lookSide, 0.0, w34);
+      let lookSide = THREE.MathUtils.lerp(0.0, -1.5, w12);
+      lookSide = THREE.MathUtils.lerp(lookSide, 1.5, w23);
+      lookSide = THREE.MathUtils.lerp(lookSide, 0.0, w34) * autoSwingScale;
 
-      let lookHeight = THREE.MathUtils.lerp(1.65, 2.4, w12);
-      lookHeight = THREE.MathUtils.lerp(lookHeight, 2.5, w23);
+      let lookHeight = THREE.MathUtils.lerp(2.2, 2.8, w12);
+      lookHeight = THREE.MathUtils.lerp(lookHeight, 2.8, w23);
       lookHeight = THREE.MathUtils.lerp(
         lookHeight,
-        THREE.MathUtils.lerp(2.2, 4.4, wCrane),
+        THREE.MathUtils.lerp(2.8, 4.6, wCrane),
         w34
       );
 
-      // Keep pointer parallax subtle inside Act I arcade so camera never clips columns/lanterns
-      const pointerScale = THREE.MathUtils.lerp(0.55, 1.15, w12);
+      const pointerScale = (1 - userLookActivity) * 0.75;
 
       scratch.drivePos
         .copy(scratch.point)
         .addScaledVector(scratch.tangent, -(backDist + speedBoost * (1 - w34 * 0.6)))
         .addScaledVector(scratch.right, sideOffset + pointerX * pointerScale);
       scratch.drivePos.y =
-        scratch.point.y + camHeight + pointerY * 0.42 * pointerScale;
+        scratch.point.y + camHeight + pointerY * 0.35 * pointerScale;
 
       scratch.driveLook
         .copy(scratch.point)
         .addScaledVector(scratch.tangent, lookAhead)
-        .addScaledVector(scratch.right, lookSide + pointerX * 0.75);
-      scratch.driveLook.y = scratch.point.y + lookHeight + pointerY * 0.35;
+        .addScaledVector(scratch.right, lookSide + pointerX * 0.6 * pointerScale);
+      scratch.driveLook.y = scratch.point.y + lookHeight + pointerY * 0.25 * pointerScale;
 
       // Blend smoothly into Sân Vận Động Trống Đồng portal overlook (cleanly under 8.35m entrance arch!)
       const plazaBlend = smoothstep(0.88, 0.97, t);
@@ -219,14 +236,14 @@ function CameraRig({
         scratch.plazaPos
           .copy(scratch.plazaOrigin)
           .addScaledVector(scratch.plazaTangent, -14.8)
-          .addScaledVector(scratch.plazaRight, pointerX * 1.2);
-        scratch.plazaPos.y = scratch.plazaOrigin.y + 5.6 + pointerY * 0.45;
+          .addScaledVector(scratch.plazaRight, pointerX * 1.1 * (1 - userLookActivity));
+        scratch.plazaPos.y = scratch.plazaOrigin.y + 5.6 + pointerY * 0.4 * (1 - userLookActivity);
 
         scratch.plazaLook
           .copy(scratch.plazaOrigin)
           .addScaledVector(scratch.plazaTangent, 7.5)
-          .addScaledVector(scratch.plazaRight, pointerX * 0.8);
-        scratch.plazaLook.y = scratch.plazaOrigin.y + 4.8 + pointerY * 0.35;
+          .addScaledVector(scratch.plazaRight, pointerX * 0.7 * (1 - userLookActivity));
+        scratch.plazaLook.y = scratch.plazaOrigin.y + 4.8 + pointerY * 0.3 * (1 - userLookActivity);
 
         scratch.desiredPos.lerpVectors(
           scratch.drivePos,
@@ -244,6 +261,31 @@ function CameraRig({
       }
     }
 
+    // Apply interactive free look-around (yaw & pitch) smoothly around camera look vector (ZERO allocations)
+    const lookAlpha = 1 - Math.exp(-8.5 * dt);
+    const targetYaw = entered ? lookOffsetRef.current.yaw : 0;
+    const targetPitch = entered ? lookOffsetRef.current.pitch : 0;
+    scratch.smoothYaw = THREE.MathUtils.lerp(scratch.smoothYaw, targetYaw, lookAlpha);
+    scratch.smoothPitch = THREE.MathUtils.lerp(scratch.smoothPitch, targetPitch, lookAlpha);
+
+    if (
+      entered &&
+      (Math.abs(scratch.smoothYaw) > 0.0005 || Math.abs(scratch.smoothPitch) > 0.0005)
+    ) {
+      scratch.lookDir.subVectors(scratch.desiredLook, scratch.desiredPos);
+      scratch.yawQuat.setFromAxisAngle(scratch.up, scratch.smoothYaw);
+      scratch.lookDir.applyQuaternion(scratch.yawQuat);
+
+      scratch.lookRight.crossVectors(scratch.lookDir, scratch.up);
+      if (scratch.lookRight.lengthSq() > 1e-6) {
+        scratch.lookRight.normalize();
+        scratch.pitchQuat.setFromAxisAngle(scratch.lookRight, scratch.smoothPitch);
+        scratch.lookDir.applyQuaternion(scratch.pitchQuat);
+      }
+
+      scratch.desiredLook.copy(scratch.desiredPos).add(scratch.lookDir);
+    }
+
     if (!initializedRef.current) {
       camera.position.copy(scratch.desiredPos);
       scratch.currentLook.copy(scratch.desiredLook);
@@ -252,7 +294,7 @@ function CameraRig({
       return;
     }
 
-    const damping = reducedMotion ? 8.0 : 3.4;
+    const damping = reducedMotion ? 8.0 : 3.8;
     const alpha = 1 - Math.exp(-damping * dt);
     camera.position.lerp(scratch.desiredPos, alpha);
     scratch.currentLook.lerp(scratch.desiredLook, alpha);
@@ -332,12 +374,32 @@ export function TetWorldCanvas({
   const [reducedMotion, setReducedMotion] = useState(false);
   const [contextLost, setContextLost] = useState(false);
 
+  // Interactive free look-around state (drag left/right/up/down, double-click to recenter)
+  const lookOffsetRef = useRef<LookOffset>({ yaw: 0, pitch: 0 });
+  const dragStateRef = useRef({
+    active: false,
+    pointerId: -1,
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+    lastY: 0,
+    movedDist: 0,
+  });
+
   const curve = useMemo(() => createRoadCurve(), []);
 
   const plazaCenter = useMemo<[number, number, number]>(() => {
     const pt = curve.getPointAt(0.98);
     return [pt.x, pt.y, pt.z];
   }, [curve]);
+
+  // Reset free look offset cleanly when returning to intro
+  useEffect(() => {
+    if (!entered) {
+      lookOffsetRef.current.yaw = 0;
+      lookOffsetRef.current.pitch = 0;
+    }
+  }, [entered]);
 
   useEffect(() => {
     const updateViewport = () => {
@@ -357,7 +419,59 @@ export function TetWorldCanvas({
     };
   }, []);
 
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!entered || e.button !== 0) return;
+    dragStateRef.current.active = true;
+    dragStateRef.current.pointerId = e.pointerId;
+    dragStateRef.current.startX = e.clientX;
+    dragStateRef.current.startY = e.clientY;
+    dragStateRef.current.lastX = e.clientX;
+    dragStateRef.current.lastY = e.clientY;
+    dragStateRef.current.movedDist = 0;
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const ds = dragStateRef.current;
+    if (!ds.active || ds.pointerId !== e.pointerId) return;
+
+    const dx = e.clientX - ds.lastX;
+    const dy = e.clientY - ds.lastY;
+    ds.lastX = e.clientX;
+    ds.lastY = e.clientY;
+    ds.movedDist = Math.hypot(e.clientX - ds.startX, e.clientY - ds.startY);
+
+    if (ds.movedDist >= 6) {
+      const sensitivity = isMobile ? 0.0052 : 0.0042;
+      lookOffsetRef.current.yaw = THREE.MathUtils.clamp(
+        lookOffsetRef.current.yaw - dx * sensitivity,
+        -Math.PI * 0.85,
+        Math.PI * 0.85
+      );
+      lookOffsetRef.current.pitch = THREE.MathUtils.clamp(
+        lookOffsetRef.current.pitch - dy * sensitivity * 0.72,
+        -0.25,
+        0.65
+      );
+    }
+  };
+
+  const endPointerDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    const ds = dragStateRef.current;
+    if (ds.pointerId === e.pointerId) {
+      ds.active = false;
+      ds.pointerId = -1;
+    }
+  };
+
+  const handleDoubleClick = () => {
+    if (!entered) return;
+    lookOffsetRef.current.yaw = 0;
+    lookOffsetRef.current.pitch = 0;
+  };
+
   const handlePointerMissed = (event: MouseEvent) => {
+    // Only treat as a sky click if the user did NOT drag to look around (< 6px)
+    if (dragStateRef.current.movedDist >= 6) return;
     if (era !== "2027" || !onSkyClick) return;
     if (typeof window === "undefined" || window.innerWidth === 0 || window.innerHeight === 0) {
       return;
@@ -373,7 +487,18 @@ export function TetWorldCanvas({
 
   return (
     <WebGLErrorBoundary era={era}>
-      <div className="fixed inset-0 z-0 h-full w-full select-none">
+      <div
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endPointerDrag}
+        onPointerCancel={endPointerDrag}
+        onDoubleClick={handleDoubleClick}
+        className={
+          entered
+            ? "fixed inset-0 z-0 h-full w-full select-none cursor-grab active:cursor-grabbing"
+            : "fixed inset-0 z-0 h-full w-full select-none"
+        }
+      >
         <Canvas
           shadows="percentage"
           dpr={isMobile ? [1, 1.5] : [1, 2]}
@@ -383,7 +508,7 @@ export function TetWorldCanvas({
             toneMapping: THREE.ACESFilmicToneMapping,
             toneMappingExposure: era === "2027" ? 1.1 : 1.05,
           }}
-          camera={{ fov: 48, near: 0.2, far: 400 }}
+          camera={{ fov: 60, near: 0.2, far: 480 }}
           onPointerMissed={handlePointerMissed}
           onCreated={({ gl }) => {
             const canvas = gl.domElement;
@@ -401,6 +526,7 @@ export function TetWorldCanvas({
               era={era}
               progressRef={progressRef}
               velocityRef={velocityRef}
+              lookOffsetRef={lookOffsetRef}
               reducedMotion={reducedMotion}
             />
 

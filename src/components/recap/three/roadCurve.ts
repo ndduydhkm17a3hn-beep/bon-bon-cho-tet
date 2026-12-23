@@ -105,10 +105,10 @@ export function computePhotoPlacement(
 
   const { point, tangent, right } = getRoadFrameAt(curve, t);
 
-  // Alternate gracefully outside the curbs with subtle depth stagger
-  const stagger = ((indexInSeason % 3) - 1) * 0.28;
-  const lateralDistance = 4.95 + stagger;
-  const elevation = 2.35 + (indexInSeason % 2 === 0 ? 0.14 : 0.38);
+  // Alternate gracefully outside the wide open boulevard with subtle depth stagger (~5.8..6.6m)
+  const stagger = ((indexInSeason % 3) - 1) * 0.38;
+  const lateralDistance = 6.18 + stagger;
+  const elevation = 2.55 + (indexInSeason % 2 === 0 ? 0.08 : 0.38);
 
   const px = point.x + right.x * side * lateralDistance;
   const py = point.y + elevation;

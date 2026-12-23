@@ -31,6 +31,11 @@ const MODEL_PATHS = {
   hoianHouse: "/models/hoian-house.glb",
   trongDong: "/models/trong-dong.glb",
   trongDongStadium: "/models/trong-dong-stadium.glb",
+  chuaMotCot: "/models/chua-mot-cot.glb",
+  thapRua: "/models/thap-rua.glb",
+  cauRong: "/models/cau-rong.glb",
+  choBenThanh: "/models/cho-ben-thanh.glb",
+  denHung: "/models/den-hung.glb",
   peachTree: "/models/peach-tree.glb",
   seaWave: "/models/sea-wave.glb",
   mountainPeak: "/models/mountain-peak.glb",
@@ -239,10 +244,10 @@ function buildSplitMythicGeometries(curve: THREE.CatmullRomCurve3) {
       );
     }
 
-    // Left Biển Đông Ocean Surface
+    // Left Biển Đông Ocean Surface (vast panoramic sea horizon)
     for (let c = 0; c <= seaCols; c++) {
       const u = c / seaCols;
-      const dist = halfRoad + curbWidth - 0.1 + u * 94;
+      const dist = halfRoad + curbWidth - 0.1 + u * 116;
       const px = point.x - right.x * dist;
       const pz = point.z - right.z * dist;
       const py = point.y - 0.38;
@@ -277,16 +282,16 @@ function buildSplitMythicGeometries(curve: THREE.CatmullRomCurve3) {
 
     for (let c = 0; c <= hillCols; c++) {
       const u = c / hillCols;
-      const dist = halfRoad + curbWidth - 0.1 + u * 94;
+      const dist = halfRoad + curbWidth - 0.1 + u * 116;
       const px = point.x + right.x * dist;
       const pz = point.z + right.z * dist;
 
-      // Keep terrace flat for dense shophouses & hero landmarks, then sweep up into foothills
-      const rise = THREE.MathUtils.smoothstep(dist, 16, 56);
+      // Wide airy flat valley for uncluttered landmarks & distant skyline, rising gently past 26m
+      const rise = THREE.MathUtils.smoothstep(dist, 26, 72);
       const undulation =
-        Math.sin(t * 18 + dist * 0.11) * 2.5 +
-        Math.cos(t * 10 - dist * 0.08) * 1.9;
-      const py = point.y - 0.16 + rise * (6.8 + undulation);
+        Math.sin(t * 16 + dist * 0.09) * 2.4 +
+        Math.cos(t * 9 - dist * 0.07) * 1.8;
+      const py = point.y - 0.16 + rise * (7.2 + undulation);
 
       hillPos.push(px, py, pz);
       const shade = 0.84 + rise * 0.22;
@@ -962,6 +967,11 @@ interface ThreeLayerPlacements {
   doanMon: { pos: [number, number, number]; rotY: number };
   ngoMon: { pos: [number, number, number]; rotY: number };
   imperialCitadel: { pos: [number, number, number]; rotY: number };
+  thapRua: { pos: [number, number, number]; rotY: number };
+  chuaMotCot: { pos: [number, number, number]; rotY: number };
+  cauRong: { pos: [number, number, number]; rotY: number };
+  choBenThanh: { pos: [number, number, number]; rotY: number };
+  denHung: { pos: [number, number, number]; rotY: number };
   hoianAccentHouses: PlacementItem[];
   peachTrees: PlacementItem[];
   seaWaves: PlacementItem[];
@@ -1016,7 +1026,14 @@ function ThreeLayerSetpieces({
         />
       ))}
 
-      {/* LAYER 2 — HERO HERITAGE LANDMARKS (Đoan Môn, Ngọ Môn, Fluted Imperial Citadel, Hội An) */}
+      {/* LAYER 2 — ICONIC 3-REGION VIETNAMESE LANDMARKS (Bắc - Trung - Nam - Đất Tổ) */}
+      {/* Hồi I (Bắc Bộ): Tháp Rùa Hồ Gươm, Đoan Môn Hoàng Thành Thăng Long & Chùa Một Cột */}
+      <ClonedGltfAsset
+        url={MODEL_PATHS.thapRua}
+        position={placements.thapRua.pos}
+        rotationY={placements.thapRua.rotY}
+        scale={1.04}
+      />
       <ClonedGltfAsset
         url={MODEL_PATHS.doanMon}
         position={placements.doanMon.pos}
@@ -1024,16 +1041,38 @@ function ThreeLayerSetpieces({
         scale={1.06}
       />
       <ClonedGltfAsset
+        url={MODEL_PATHS.chuaMotCot}
+        position={placements.chuaMotCot.pos}
+        rotationY={placements.chuaMotCot.rotY}
+        scale={1.05}
+      />
+
+      {/* Hồi II (Miền Trung & Biển Đông): Cầu Rồng Đà Nẵng & Ngọ Môn Kinh Thành Huế */}
+      <ClonedGltfAsset
+        url={MODEL_PATHS.cauRong}
+        position={placements.cauRong.pos}
+        rotationY={placements.cauRong.rotY}
+        scale={1.04}
+      />
+      <ClonedGltfAsset
         url={MODEL_PATHS.ngoMon}
         position={placements.ngoMon.pos}
         rotationY={placements.ngoMon.rotY}
         scale={1.05}
       />
+
+      {/* Hồi III (Ba Miền & Non Cao): Chợ Bến Thành Sài Gòn, Phố Cổ Hội An & Fluted Imperial Citadel */}
+      <ClonedGltfAsset
+        url={MODEL_PATHS.choBenThanh}
+        position={placements.choBenThanh.pos}
+        rotationY={placements.choBenThanh.rotY}
+        scale={1.0}
+      />
       <ClonedGltfAsset
         url={MODEL_PATHS.imperialCitadel}
         position={placements.imperialCitadel.pos}
         rotationY={placements.imperialCitadel.rotY}
-        scale={1.15}
+        scale={1.12}
       />
       {placements.hoianAccentHouses.map((house, idx) => (
         <ClonedGltfAsset
@@ -1044,6 +1083,14 @@ function ThreeLayerSetpieces({
           scale={house.scale}
         />
       ))}
+
+      {/* Hồi IV (Đất Tổ Phú Thọ): Cổng Đền Hùng dẫn lối vào Sân Vận Động Trống Đồng */}
+      <ClonedGltfAsset
+        url={MODEL_PATHS.denHung}
+        position={placements.denHung.pos}
+        rotationY={placements.denHung.rotY}
+        scale={1.05}
+      />
 
       {/* LAYER 2 — MYTHIC SHORE WAVES, BLOOMING PEACH TREES & LAYERED DRAGON / CHIM LẠC */}
       {placements.seaWaves.map((wave, idx) => (
@@ -1195,19 +1242,18 @@ export function TetLandmarks3D({
 
       const plazaFrame = getRoadFrameAt(curve, SEASON_STOPS.plaza.center);
 
-      // LAYER 1 — FOREGROUND: 5 seamless opening Xuân arcade bays + 3 festive Thu corridor bays
-      // Scaled [1.18, 1.05, 1.05] -> inner clear width ~8.68m (±4.34m) so road, vehicle, camera & curbs pass cleanly!
-      const arcadeStops = [0.04, 0.09, 0.14, 0.19, 0.24, 0.52, 0.57, 0.62];
+      // LAYER 1 — GRAND CEREMONIAL GATE ARCHES ONLY (2 extra-wide airy gates: ~11.8m clear width, ~6.8m tall!)
+      const arcadeStops = [0.05, 0.56];
       const arcadeBays: PlacementItem[] = arcadeStops.map((at) => {
         const frame = getRoadFrameAt(curve, at);
         return {
           pos: [frame.point.x, frame.point.y - 0.02, frame.point.z],
           rotY: frame.headingY,
-          scale: [1.18, 1.05, 1.05],
+          scale: [1.6, 1.38, 1.05],
         };
       });
 
-      // Continuous glowing Lotus Lantern Pillars outside curbs (skip where overlapping collectibles)
+      // Airy Lotus Lantern Pillars spaced wide outside curbs (lateral ±4.6m, 9 spacious pairs)
       const collectibleSlots = [
         { t: 0.2, side: 1 },
         { t: 0.39, side: -1 },
@@ -1215,47 +1261,37 @@ export function TetLandmarks3D({
         { t: 0.78, side: -1 },
       ];
       const lotusPillars: PlacementItem[] = [];
-      const pillarStops = [
-        0.04, 0.11, 0.18, 0.25, 0.32, 0.39, 0.46, 0.53, 0.6, 0.67, 0.74, 0.81,
-        0.88,
-      ];
+      const pillarStops = [0.08, 0.18, 0.28, 0.38, 0.48, 0.58, 0.68, 0.78, 0.88];
       for (const pt of pillarStops) {
         for (const side of [-1, 1] as const) {
           const tooClose = collectibleSlots.some(
-            (cs) => cs.side === side && Math.abs(cs.t - pt) < 0.025
+            (cs) => cs.side === side && Math.abs(cs.t - pt) < 0.03
           );
           if (tooClose) continue;
-          const placed = placeSide(pt, side, 3.28, 0.02);
+          const placed = placeSide(pt, side, 4.6, 0.02);
           lotusPillars.push({
             pos: placed.pos,
             rotY: placed.rotY,
-            scale: 0.9,
+            scale: 0.92,
           });
         }
       }
 
-      // LAYER 2 — MIDGROUND: 12 dense 6-house Shophouse Clusters (72 glowing tiled rooftops!)
-      // Oriented parallel to road (rotY = headingY) so glowing ±X facades face directly onto the boulevard
+      // LAYER 2 — DISTANT SCENIC SHOPHOUSE SKYLINE (6 well-spaced clusters pushed back to ±24..28m so nothing crowds the road!)
       const clusterSpecs: {
         t: number;
         side: -1 | 1;
         lateral: number;
         scale: number;
       }[] = [
-        // Left flank overlooking Biển Đông bay (framed gap at t=0.16 for Đoan Môn)
-        { t: 0.055, side: -1, lateral: 13.0, scale: 0.98 },
-        { t: 0.295, side: -1, lateral: 13.2, scale: 1.04 },
-        { t: 0.435, side: -1, lateral: 13.0, scale: 1.0 },
-        { t: 0.575, side: -1, lateral: 12.8, scale: 1.05 },
-        { t: 0.715, side: -1, lateral: 13.2, scale: 1.02 },
-        { t: 0.845, side: -1, lateral: 13.4, scale: 0.96 },
-        // Right flank stepping up toward Non Cao (framed gap at t=0.37 for Ngọ Môn)
-        { t: 0.065, side: 1, lateral: 13.4, scale: 1.02 },
-        { t: 0.205, side: 1, lateral: 13.6, scale: 1.06 },
-        { t: 0.505, side: 1, lateral: 13.2, scale: 1.04 },
-        { t: 0.645, side: 1, lateral: 13.4, scale: 1.0 },
-        { t: 0.785, side: 1, lateral: 13.8, scale: 1.05 },
-        { t: 0.885, side: 1, lateral: 14.0, scale: 0.98 },
+        // Left distant bay skyline
+        { t: 0.26, side: -1, lateral: 25.5, scale: 1.05 },
+        { t: 0.54, side: -1, lateral: 24.5, scale: 1.08 },
+        { t: 0.76, side: -1, lateral: 26.5, scale: 1.04 },
+        // Right distant hillside skyline
+        { t: 0.12, side: 1, lateral: 26.0, scale: 1.06 },
+        { t: 0.48, side: 1, lateral: 25.5, scale: 1.08 },
+        { t: 0.74, side: 1, lateral: 27.5, scale: 1.05 },
       ];
       const shophouseClusters: PlacementItem[] = clusterSpecs.map((c) => {
         const placed = placeSide(c.t, c.side, c.lateral, -0.08);
@@ -1266,44 +1302,50 @@ export function TetLandmarks3D({
         };
       });
 
-      // Elevated Fluted Golden Imperial Citadel Hero Landmark (Thu/Đông skyline centerpiece)
-      const imperialCitadel = placeSide(0.71, 1, 21.8, 1.15);
+      // GRAND UNCLUTTERED OPEN CLEARINGS FOR ALL ICONIC 3-REGION LANDMARKS (lateral ±15..20m)
+      const thapRua = placeSide(0.11, -1, 15.5, -0.35);
+      const doanMon = placeSide(0.18, -1, 18.8, -0.08);
+      const chuaMotCot = placeSide(0.22, 1, 15.5, -0.06);
+      const cauRongRaw = placeSide(0.36, -1, 17.5, -0.36);
+      const cauRong = { pos: cauRongRaw.pos, rotY: cauRongRaw.headingY };
+      const ngoMon = placeSide(0.38, 1, 19.2, -0.06);
+      const choBenThanh = placeSide(0.68, 1, 17.5, -0.06);
+      const imperialCitadel = placeSide(0.75, -1, 20.0, 0.85);
+      const denHung = placeSide(0.825, 1, 17.0, 0.18);
 
-      // Left Shore Sculpted Biển Đông Curling Waves
+      // Left Shore Sculpted Biển Đông Curling Waves pushed smoothly out (-12.5..-16.0m)
       const waveConfigs: { t: number; lateral: number; scale: number }[] = [
-        { t: 0.11, lateral: 19.5, scale: 1.2 },
-        { t: 0.22, lateral: 14.5, scale: 1.15 },
-        { t: 0.36, lateral: 20.5, scale: 1.25 },
-        { t: 0.50, lateral: 20.0, scale: 1.2 },
-        { t: 0.64, lateral: 20.5, scale: 1.22 },
-        { t: 0.78, lateral: 20.5, scale: 1.18 },
-        { t: 0.90, lateral: 16.5, scale: 1.15 },
+        { t: 0.06, lateral: 13.0, scale: 1.15 },
+        { t: 0.24, lateral: 14.2, scale: 1.18 },
+        { t: 0.45, lateral: 15.5, scale: 1.22 },
+        { t: 0.62, lateral: 14.0, scale: 1.18 },
+        { t: 0.82, lateral: 15.2, scale: 1.2 },
+        { t: 0.90, lateral: 16.0, scale: 1.15 },
       ];
       const seaWaves: PlacementItem[] = waveConfigs.map((w) => {
         const placed = placeSide(w.t, -1, w.lateral, -0.46);
         return { pos: placed.pos, rotY: placed.rotY, scale: w.scale };
       });
 
-      // LAYER 3 — BACKGROUND: Sealed Right Karst Mountain Ridge (10 peaks)
+      // LAYER 3 — PANORAMIC RIGHT KARST MOUNTAIN HORIZON pushed back to +38..+48m
       const peakSpecs: {
         t: number;
         lateral: number;
         scale: number;
         rotOffset: number;
       }[] = [
-        { t: 0.04, lateral: 27.5, scale: 1.35, rotOffset: 0.2 },
-        { t: 0.14, lateral: 30.5, scale: 1.55, rotOffset: -0.35 },
-        { t: 0.25, lateral: 28.5, scale: 1.4, rotOffset: 0.45 },
-        { t: 0.36, lateral: 33.5, scale: 1.65, rotOffset: -0.2 },
-        { t: 0.47, lateral: 30.0, scale: 1.45, rotOffset: 0.3 },
-        { t: 0.58, lateral: 31.5, scale: 1.55, rotOffset: -0.4 },
-        { t: 0.69, lateral: 36.0, scale: 1.7, rotOffset: 0.15 },
-        { t: 0.79, lateral: 32.0, scale: 1.5, rotOffset: -0.25 },
-        { t: 0.88, lateral: 29.5, scale: 1.45, rotOffset: 0.35 },
-        { t: 0.95, lateral: 34.0, scale: 1.6, rotOffset: -0.15 },
+        { t: 0.04, lateral: 39.0, scale: 1.55, rotOffset: 0.2 },
+        { t: 0.15, lateral: 43.0, scale: 1.75, rotOffset: -0.35 },
+        { t: 0.26, lateral: 40.5, scale: 1.6, rotOffset: 0.45 },
+        { t: 0.37, lateral: 46.5, scale: 1.85, rotOffset: -0.2 },
+        { t: 0.48, lateral: 42.0, scale: 1.65, rotOffset: 0.3 },
+        { t: 0.59, lateral: 44.5, scale: 1.75, rotOffset: -0.4 },
+        { t: 0.70, lateral: 48.0, scale: 1.9, rotOffset: 0.15 },
+        { t: 0.81, lateral: 43.5, scale: 1.7, rotOffset: -0.25 },
+        { t: 0.92, lateral: 41.0, scale: 1.65, rotOffset: 0.35 },
       ];
       const mountainPeaks: PlacementItem[] = peakSpecs.map((p) => {
-        const placed = placeSide(p.t, 1, p.lateral, -0.4);
+        const placed = placeSide(p.t, 1, p.lateral, -0.35);
         return {
           pos: placed.pos,
           rotY: placed.rotY + p.rotOffset,
@@ -1311,19 +1353,19 @@ export function TetLandmarks3D({
         };
       });
 
-      // LAYER 3 — BACKGROUND: Distant Biển Đông Archipelago Karst Islands (Left Horizon Seal!)
+      // LAYER 3 — DISTANT BIỂN ĐÔNG ARCHIPELAGO ISLANDS (-44..-56m)
       const islandSpecs: {
         t: number;
         lateral: number;
         scale: number;
         rotOffset: number;
       }[] = [
-        { t: 0.08, lateral: 40.0, scale: 1.35, rotOffset: 0.5 },
-        { t: 0.24, lateral: 46.0, scale: 1.55, rotOffset: -0.3 },
-        { t: 0.42, lateral: 42.0, scale: 1.45, rotOffset: 0.2 },
-        { t: 0.60, lateral: 48.0, scale: 1.65, rotOffset: -0.4 },
-        { t: 0.76, lateral: 44.0, scale: 1.5, rotOffset: 0.35 },
-        { t: 0.92, lateral: 40.0, scale: 1.4, rotOffset: -0.2 },
+        { t: 0.08, lateral: 46.0, scale: 1.45, rotOffset: 0.5 },
+        { t: 0.24, lateral: 52.0, scale: 1.65, rotOffset: -0.3 },
+        { t: 0.42, lateral: 48.0, scale: 1.55, rotOffset: 0.2 },
+        { t: 0.60, lateral: 55.0, scale: 1.75, rotOffset: -0.4 },
+        { t: 0.76, lateral: 50.0, scale: 1.6, rotOffset: 0.35 },
+        { t: 0.92, lateral: 46.0, scale: 1.5, rotOffset: -0.2 },
       ];
       const seaIslands: PlacementItem[] = islandSpecs.map((isl) => {
         const placed = placeSide(isl.t, -1, isl.lateral, -1.8);
@@ -1335,40 +1377,44 @@ export function TetLandmarks3D({
       });
 
       // Layered Soaring Dragons (Left Sky — 2 boulevard + 1 Plaza Finale)
-      const dragon1 = placeSide(0.145, -1, 14.2, 8.8);
-      const dragon2 = placeSide(0.455, -1, 15.2, 10.2);
+      const dragon1 = placeSide(0.15, -1, 17.0, 9.6);
+      const dragon2 = placeSide(0.46, -1, 18.0, 10.8);
       const dragons: FlyingPlacementItem[] = [
-        { pos: dragon1.pos, rotY: dragon1.headingY - 0.18, scale: 1.08, phase: 0 },
-        { pos: dragon2.pos, rotY: dragon2.headingY - 0.14, scale: 1.15, phase: 1.8 },
+        { pos: dragon1.pos, rotY: dragon1.headingY - 0.18, scale: 1.1, phase: 0 },
+        { pos: dragon2.pos, rotY: dragon2.headingY - 0.14, scale: 1.18, phase: 1.8 },
       ];
 
       // Layered Soaring Chim Lạc / Tiên Hạc (Right Sky — 2 boulevard + 1 Plaza Finale)
-      const chim1 = placeSide(0.205, 1, 13.8, 9.2);
-      const chim2 = placeSide(0.575, 1, 14.8, 10.6);
+      const chim1 = placeSide(0.21, 1, 16.5, 10.0);
+      const chim2 = placeSide(0.58, 1, 17.5, 11.2);
       const chimLacs: FlyingPlacementItem[] = [
-        { pos: chim1.pos, rotY: chim1.headingY + 0.2, scale: 1.1, phase: 0.9 },
-        { pos: chim2.pos, rotY: chim2.headingY + 0.16, scale: 1.16, phase: 2.7 },
+        { pos: chim1.pos, rotY: chim1.headingY + 0.2, scale: 1.12, phase: 0.9 },
+        { pos: chim2.pos, rotY: chim2.headingY + 0.16, scale: 1.18, phase: 2.7 },
       ];
 
       const placements: ThreeLayerPlacements = {
         arcadeBays,
         shophouseClusters,
-        doanMon: placeSide(0.16, -1, 16.4, -0.08),
-        ngoMon: placeSide(0.37, 1, 16.8, -0.06),
+        doanMon,
+        ngoMon,
         imperialCitadel,
+        thapRua,
+        chuaMotCot,
+        cauRong,
+        choBenThanh,
+        denHung,
         hoianAccentHouses: [
-          { ...placeSide(0.665, -1, 12.2, -0.08), scale: 0.96 },
-          { ...placeSide(0.445, 1, 12.4, -0.06), scale: 0.98 },
+          { ...placeSide(0.52, -1, 16.0, -0.08), scale: 1.0 },
+          { ...placeSide(0.59, 1, 16.2, -0.06), scale: 1.02 },
         ],
         peachTrees: [
-          { pos: placeSide(0.03, 1, 8.2).pos, rotY: 0.5, scale: 0.95 },
-          { pos: placeSide(0.12, 1, 9.6).pos, rotY: 1.9, scale: 1.08 },
-          { pos: placeSide(0.28, 1, 9.8).pos, rotY: 3.1, scale: 1.04 },
-          { pos: placeSide(0.42, 1, 9.4).pos, rotY: 0.9, scale: 0.98 },
-          { pos: placeSide(0.60, 1, 9.8).pos, rotY: 2.4, scale: 1.05 },
-          { pos: placeSide(0.73, 1, 9.5).pos, rotY: 4.5, scale: 1.02 },
-          { pos: placeSide(0.84, 1, 9.6).pos, rotY: 1.4, scale: 1.06 },
-          { pos: placeSide(0.91, -1, 9.8).pos, rotY: 2.8, scale: 0.96 },
+          { pos: placeSide(0.03, 1, 11.2).pos, rotY: 0.5, scale: 1.0 },
+          { pos: placeSide(0.14, 1, 13.0).pos, rotY: 1.9, scale: 1.12 },
+          { pos: placeSide(0.29, 1, 13.5).pos, rotY: 3.1, scale: 1.08 },
+          { pos: placeSide(0.45, 1, 13.0).pos, rotY: 0.9, scale: 1.02 },
+          { pos: placeSide(0.63, 1, 13.2).pos, rotY: 2.4, scale: 1.06 },
+          { pos: placeSide(0.77, 1, 13.0).pos, rotY: 4.5, scale: 1.05 },
+          { pos: placeSide(0.88, 1, 13.5).pos, rotY: 1.4, scale: 1.08 },
         ],
         seaWaves,
         mountainPeaks,
