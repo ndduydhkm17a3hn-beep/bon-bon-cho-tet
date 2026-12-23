@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <g transform="translate(32,32)">
+    <path d="M0,-26 C7,-26 11,-14 0,-4 C-11,-14 -7,-26 0,-26 Z" fill="#FF758F" stroke="#E63946" stroke-width="1.5"/>
+    <path d="M0,-26 C7,-26 11,-14 0,-4 C-11,-14 -7,-26 0,-26 Z" fill="#FF8FA3" stroke="#E63946" stroke-width="1.5" transform="rotate(72)"/>
+    <path d="M0,-26 C7,-26 11,-14 0,-4 C-11,-14 -7,-26 0,-26 Z" fill="#FF758F" stroke="#E63946" stroke-width="1.5" transform="rotate(144)"/>
+    <path d="M0,-26 C7,-26 11,-14 0,-4 C-11,-14 -7,-26 0,-26 Z" fill="#FF8FA3" stroke="#E63946" stroke-width="1.5" transform="rotate(216)"/>
+    <path d="M0,-26 C7,-26 11,-14 0,-4 C-11,-14 -7,-26 0,-26 Z" fill="#FF758F" stroke="#E63946" stroke-width="1.5" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="5" fill="#FFB703"/>
+    <circle cx="0" cy="-7" r="1.5" fill="#FFE066"/>
+    <circle cx="6.5" cy="-2" r="1.5" fill="#FFE066"/>
+    <circle cx="4" cy="5.5" r="1.5" fill="#FFE066"/>
+    <circle cx="-4" cy="5.5" r="1.5" fill="#FFE066"/>
+    <circle cx="-6.5" cy="-2" r="1.5" fill="#FFE066"/>
+  </g>
+</svg>

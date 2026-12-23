@@ -1,0 +1,26 @@
+{
+  "name": "Bon Bon Chở Tết — Recap Bính Ngọ 2026",
+  "short_name": "Chở Tết 2027",
+  "description": "Hành trình nhìn lại năm Bính Ngọ 2026 và đếm ngược đón Giao thừa Đinh Mùi 2027 theo phong cách Chợ Hoa Nắng Sớm Việt Nam.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFBF0",
+  "theme_color": "#FFFBF0",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

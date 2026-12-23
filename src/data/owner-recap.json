@@ -1,0 +1,136 @@
+{
+  "ownerName": "Minh Khôi",
+  "vehicle": "xe-may",
+  "outfit": "ao-dai",
+  "cardFrame": "nang-som",
+  "calligraphyWord": "An",
+  "introMessage": "Cùng lên xe bon bon nhìn lại 12 khoảnh khắc rực rỡ nhất năm Bính Ngọ 2026 trước khi đón Giao thừa Đinh Mùi 2027 nhé!",
+  "newYearWish": "Chúc năm mới Đinh Mùi 2027 bình an, khỏe mạnh, công việc hanh thông và mỗi ngày đều rực rỡ như nắng sớm chợ hoa ngày Tết. Cảm ơn vì đã đồng hành cùng nhau suốt một năm thật đẹp!",
+  "lockWishUntilNYE": false,
+  "enableTrend2026": true,
+  "chapters": [
+    {
+      "id": "xuan",
+      "title": "Chặng I: Mở bát rực rỡ",
+      "subtitle": "Nắng sớm đầu xuân, khai xe mở hội khắp phố phường",
+      "moments": [
+        {
+          "id": "xuan-01",
+          "imageUrl": "/owner-photos/sample-01.svg",
+          "caption": "Sáng Mùng 1 khai xe dạo phố cổ, nắng xuân dịu nhẹ và hoa đào nở hồng rực hai bên đường.",
+          "takenAt": "2026-02-18T08:30:00+07:00",
+          "sender": "Minh Khôi",
+          "trendTag": "Peak thật sự"
+        },
+        {
+          "id": "xuan-02",
+          "imageUrl": "/owner-photos/sample-02.svg",
+          "caption": "Mâm bánh chưng xanh, dưa hành và ấm trà sen nóng hổi cùng cả nhà chiều Mùng 3.",
+          "takenAt": "2026-02-20T15:15:00+07:00",
+          "sender": "Gia đình",
+          "trendTag": "Cổ điển, tôn trọng"
+        },
+        {
+          "id": "xuan-03",
+          "imageUrl": "/owner-photos/sample-03.svg",
+          "caption": "Ghé Hoàng Thành Thăng Long chụp bộ ảnh áo dài đầu năm, trời trong xanh đến lạ.",
+          "takenAt": "2026-03-22T09:45:00+07:00",
+          "sender": "Hội bạn thân",
+          "trendTag": "Bá khí ngút trời"
+        }
+      ]
+    },
+    {
+      "id": "ha",
+      "title": "Chặng II: Hết ga cháy phố",
+      "subtitle": "Mùa hè rực nắng, cà phê ghế nhựa và những chuyến đi nhớ đời",
+      "moments": [
+        {
+          "id": "ha-01",
+          "imageUrl": "/owner-photos/sample-04.svg",
+          "caption": "Sáng cuối tuần ngồi ghế nhựa vỉa hè gọi ly cà phê phin sữa đá, tám chuyện quên giờ.",
+          "takenAt": "2026-05-24T08:10:00+07:00",
+          "sender": "Minh Khôi",
+          "trendTag": "Khá niche"
+        },
+        {
+          "id": "ha-02",
+          "imageUrl": "/owner-photos/sample-05.svg",
+          "caption": "Chuyến roadtrip miền Trung ghé Ngọ Môn Huế, nắng vàng rực mà ảnh lên đẹp mê ly.",
+          "takenAt": "2026-06-19T10:20:00+07:00",
+          "sender": "Team Xê Dịch"
+        },
+        {
+          "id": "ha-03",
+          "imageUrl": "/owner-photos/sample-06.svg",
+          "caption": "Đêm đi bão mừng chiến thắng ASEAN Cup 2026, cờ đỏ rợp trời cả khu phố không ngủ!",
+          "takenAt": "2026-07-26T22:35:00+07:00",
+          "sender": "Minh Khôi",
+          "trendTag": "Đi bão 2026 🏆"
+        }
+      ]
+    },
+    {
+      "id": "thu",
+      "title": "Chặng III: Lượn phố chill hết nấc",
+      "subtitle": "Gió thu dịu nhẹ, đèn lồng rực sáng và những tối lượn phố",
+      "moments": [
+        {
+          "id": "thu-01",
+          "imageUrl": "/owner-photos/sample-07.svg",
+          "caption": "Chiều thu ghé Phố Cổ Hội An lúc đèn lồng vừa lên sáng rực cả con ngõ nhỏ.",
+          "takenAt": "2026-09-12T18:20:00+07:00",
+          "sender": "Minh Khôi",
+          "trendTag": "Peak thật sự"
+        },
+        {
+          "id": "thu-02",
+          "imageUrl": "/owner-photos/sample-08.svg",
+          "caption": "Tối rủ nhau đi đu concert hát khản cổ, đèn lightstick sáng như dải ngân hà.",
+          "takenAt": "2026-10-04T21:10:00+07:00",
+          "sender": "Hội bạn thân",
+          "trendTag": "Bá khí ngút trời"
+        },
+        {
+          "id": "thu-03",
+          "imageUrl": "/owner-photos/sample-09.svg",
+          "caption": "Hộp bánh cốm thơm lừng và cốc trà chanh vỉa hè giữa tiết trời thu 24 độ.",
+          "takenAt": "2026-10-25T16:40:00+07:00",
+          "sender": "Minh Khôi",
+          "trendTag": "Lò vi sóng"
+        }
+      ]
+    },
+    {
+      "id": "dong",
+      "title": "Chặng IV: Chở Tết về nhà",
+      "subtitle": "Chợ hoa 29 Tết rộn ràng, gom trọn yêu thương đón Giao thừa",
+      "moments": [
+        {
+          "id": "dong-01",
+          "imageUrl": "/owner-photos/sample-10.svg",
+          "caption": "Sáng se lạnh làm bát phở bò tái chín nóng hổi trước khi chạy deadline cuối năm.",
+          "takenAt": "2026-12-06T07:45:00+07:00",
+          "sender": "Minh Khôi",
+          "trendTag": "Hỏi AI chưa?"
+        },
+        {
+          "id": "dong-02",
+          "imageUrl": "/owner-photos/sample-11.svg",
+          "caption": "Đi làng gốm Bát Tràng chọn chiếc bình men lam vẽ tay về chưng hoa đào đón Tết.",
+          "takenAt": "2027-01-24T14:30:00+07:00",
+          "sender": "Gia đình",
+          "trendTag": "Cổ điển, tôn trọng"
+        },
+        {
+          "id": "dong-03",
+          "imageUrl": "/owner-photos/sample-12.svg",
+          "caption": "Chiều 29 Tết chở cành đào Nhật Tân bon bon về nhà, không khí Giao thừa đã sát bên rồi!",
+          "takenAt": "2027-02-05T16:50:00+07:00",
+          "sender": "Minh Khôi",
+          "trendTag": "Peak thật sự"
+        }
+      ]
+    }
+  ]
+}

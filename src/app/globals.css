@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-display), "Baloo 2", system-ui, sans-serif;
+  --font-sans: var(--font-sans), "Be Vietnam Pro", system-ui, sans-serif;
+  --font-calligraphy: var(--font-calligraphy), "Dancing Script", cursive;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* =========================================================
+   ERA 2026: CHỢ HOA NẮNG SỚM (Mặc định trước 00:00 Giao thừa)
+   ========================================================= */
+html[data-era="2026"],
+:root {
+  --bg-primary: #fffbf0;
+  --bg-surface: #fff4da;
+  --bg-card: #ffffff;
+  --text-primary: #231f20;
+  --text-secondary: #5c534e;
+  --border-ink: #231f20;
+
+  --accent-red: #e63946;
+  --accent-orange: #ff6b2b;
+  --accent-gold: #ffb703;
+  --accent-green: #1b998b;
+  --accent-ceramic: #1d4e89;
+
+  /* Tint siêu nhẹ theo 4 mùa Bính Ngọ 2026 */
+  --season-xuan-bg: #fff5f6;
+  --season-ha-bg: #fffbeb;
+  --season-thu-bg: #fff6eb;
+  --season-dong-bg: #fef3e2;
+}
+
+/* =========================================================
+   ERA 2027: GIAO THỪA ĐINH MÙI BÙNG NỔ (Từ 00:00 hoặc Test 5s)
+   ========================================================= */
+html[data-era="2027"] {
+  --bg-primary: #1a1446;
+  --bg-surface: rgba(255, 255, 255, 0.1);
+  --bg-card: rgba(255, 251, 240, 0.96);
+  --text-primary: #fffbf0;
+  --text-secondary: #e2d9f3;
+  --border-ink: #ffd166;
+
+  --accent-red: #ff4d5a;
+  --accent-orange: #ff8c42;
+  --accent-gold: #ffd166;
+  --accent-green: #2ec4b6;
+  --accent-ceramic: #4ea8de;
+}
+
+html[data-era="2027"] body {
+  background: linear-gradient(160deg, #1a1446 0%, #2b1657 52%, #3b185f 100%);
+  background-attachment: fixed;
+}
+
+html {
+  scroll-behavior: smooth;
+  transition: background-color 0.6s ease, color 0.4s ease;
+}
+
+/* =========================================================
+   UTILITIES
+   ========================================================= */
+.shadow-festive {
+  box-shadow: 4px 4px 0px #231f20;
+}
+
+.shadow-festive-sm {
+  box-shadow: 2px 2px 0px #231f20;
+}
+
+.shadow-festive-gold {
+  box-shadow: 4px 4px 0px #ffd166;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 60s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   4 CHẤT LIỆU KHUNG THIỆP GIAO THỪA (ĐINH MÙI 2027)
+   ========================================================= */
+
+/* 1. Giấy Nắng Sớm — Kem nắng ấm, viền đỏ lộc + vàng mai */
+.frame-nang-som {
+  position: relative;
+  background: linear-gradient(145deg, #fffdf6 0%, #fff4da 100%);
+  color: #231f20;
+  border: 3px solid #e63946;
+  box-shadow:
+    inset 0 0 0 4px #fffbf0,
+    inset 0 0 0 6px #ffb703,
+    6px 6px 0px rgba(35, 31, 32, 0.85);
+}
+
+/* 2. Sơn Mài — Đỏ son trầm bóng, viền vàng kim ánh nhũ */
+.frame-son-mai {
+  position: relative;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 209, 102, 0.16), transparent 45%),
+    linear-gradient(155deg, #7a1118 0%, #5c0c12 52%, #4a090e 100%);
+  color: #fff6dc;
+  border: 3px solid #e0a82e;
+  box-shadow:
+    inset 0 0 0 4px #4a090e,
+    inset 0 0 0 6px #ffd166,
+    0 14px 36px rgba(74, 9, 14, 0.55),
+    0 0 0 1px rgba(255, 209, 102, 0.35);
+}
+
+.frame-son-mai::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* 3. Gốm Men Lam Bát Tràng — Sứ trắng ngà, viền đôi men chàm #1D4E89 */
+.frame-gom-men-lam {
+  position: relative;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(29, 78, 137, 0.06), transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(29, 78, 137, 0.06), transparent 45%),
+    linear-gradient(180deg, #ffffff 0%, #f9fafb 55%, #f1f5f9 100%);
+  color: #16325b;
+  border: 3px solid #1d4e89;
+  box-shadow:
+    inset 0 0 0 5px #f9fafb,
+    inset 0 0 0 7px #1d4e89,
+    inset 0 0 0 10px #f9fafb,
+    inset 0 0 0 11px rgba(29, 78, 137, 0.45),
+    0 12px 30px rgba(29, 78, 137, 0.28);
+}
+
+/* 4. Hoa Văn Thổ Cẩm — Viền hình học dệt đa sắc rực rỡ */
+.frame-tho-cam {
+  position: relative;
+  background: linear-gradient(165deg, #fffaf0 0%, #fff2dc 100%);
+  color: #231f20;
+  border: 10px solid transparent;
+  border-image: repeating-linear-gradient(
+      45deg,
+      #c1121f 0px,
+      #c1121f 10px,
+      #ffb703 10px,
+      #ffb703 18px,
+      #1b998b 18px,
+      #1b998b 26px,
+      #1d3557 26px,
+      #1d3557 34px,
+      #ff6b2b 34px,
+      #ff6b2b 42px
+    )
+    12;
+  box-shadow:
+    inset 0 0 0 2px #231f20,
+    0 12px 32px rgba(35, 31, 32, 0.35);
+}
