@@ -624,37 +624,42 @@ export function TetSkyAndAtmosphere({
       />
 
       {/* Crisp Anime-Balanced Ambient + Hemisphere Sky/Ground Fill */}
-      <ambientLight intensity={era === "2027" ? 0.34 : 0.38} color="#FFF8EC" />
+      <ambientLight intensity={era === "2027" ? 0.28 : 0.34} color="#FFF4E4" />
       <hemisphereLight
         ref={hemiLightRef}
-        args={["#E8F2FF", "#CFA382", 1.05]}
+        args={["#DCEBFF", "#9A7456", 0.96]}
       />
 
-      {/* Primary Shadow-Casting Sun / Moon Light with Crisp Anime Contrast */}
+      {/* Primary Shadow-Casting Sun / Moon Key Light tuned for Corrugated Roofs & Zigzag Fan Pleats */}
       <object3D ref={sunTargetRef} position={[0, 0, -10]} />
       <directionalLight
         ref={sunLightRef}
         castShadow
-        position={[16, 24, 12]}
-        intensity={2.55}
-        color="#FFE4B0"
+        position={[20, 22, 14]}
+        intensity={2.75}
+        color="#FFE0A3"
         shadow-mapSize={[isMobile ? 1024 : 2048, isMobile ? 1024 : 2048]}
-        shadow-camera-left={-24}
-        shadow-camera-right={24}
-        shadow-camera-top={24}
-        shadow-camera-bottom={-24}
+        shadow-camera-left={-28}
+        shadow-camera-right={28}
+        shadow-camera-top={28}
+        shadow-camera-bottom={-28}
         shadow-camera-near={4}
-        shadow-camera-far={98}
+        shadow-camera-far={108}
         shadow-normalBias={0.03}
         shadow-bias={-0.0002}
       />
 
-      {/* Warm Golden-Hour Directional Rim Light */}
+      {/* Warm Golden-Amber Architectural Rim Light + Subtle Cool Indigo Counter-Fill */}
       <directionalLight
         ref={rimLightRef}
-        position={[-16, 13, 20]}
-        intensity={era === "2027" ? 0.65 : 0.85}
-        color={era === "2027" ? "#A88BFF" : "#FFD3B6"}
+        position={[-18, 14, 18]}
+        intensity={era === "2027" ? 0.72 : 0.92}
+        color={era === "2027" ? "#9C84FF" : "#FFCE99"}
+      />
+      <directionalLight
+        position={[12, 9, -22]}
+        intensity={era === "2027" ? 0.55 : 0.42}
+        color={era === "2027" ? "#6366F1" : "#93B4E8"}
       />
 
       {/* 3D Drifting Blossom Petals / Golden Festival Sparks */}

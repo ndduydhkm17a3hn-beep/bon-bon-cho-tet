@@ -61,6 +61,13 @@ import {
   SEASON_STOPS,
   getSeasonAtProgress,
 } from "@/components/recap/three/roadCurve";
+import {
+  ARCHETYPE_OPTIONS,
+  STORY_ACTS,
+  getArchetypeOption,
+  type JourneyArchetype,
+} from "@/data/story-acts";
+import { StoryBeatOverlay } from "@/components/recap/StoryBeatOverlay";
 import { CulturalTrunk } from "@/components/recap/CulturalTrunk";
 import { ManifestStation } from "@/components/recap/ManifestStation";
 import { LuckyDrawModal } from "@/components/recap/LuckyDrawModal";
@@ -126,32 +133,32 @@ interface WaypointItem {
 const JOURNEY_WAYPOINTS: readonly WaypointItem[] = [
   {
     id: "xuan",
-    label: "Xuân",
-    shortLabel: "Xuân",
+    label: "Hồi I • Bắc Bộ",
+    shortLabel: "Hồi I",
     t: (SEASON_STOPS.xuan.center - 0.02) / 0.96,
     rangeStart: 0,
     rangeEnd: SEASON_STOPS.xuan.end,
   },
   {
     id: "ha",
-    label: "Hạ",
-    shortLabel: "Hạ",
+    label: "Hồi II • Xuống Biển",
+    shortLabel: "Hồi II",
     t: (SEASON_STOPS.ha.center - 0.02) / 0.96,
     rangeStart: SEASON_STOPS.ha.start,
     rangeEnd: SEASON_STOPS.ha.end,
   },
   {
     id: "thu",
-    label: "Thu",
-    shortLabel: "Thu",
+    label: "Hồi III • Lên Non",
+    shortLabel: "Hồi III",
     t: (SEASON_STOPS.thu.center - 0.02) / 0.96,
     rangeStart: SEASON_STOPS.thu.start,
     rangeEnd: SEASON_STOPS.thu.end,
   },
   {
     id: "dong",
-    label: "Đông",
-    shortLabel: "Đông",
+    label: "Hồi IV • Quy Hội",
+    shortLabel: "Hồi IV",
     t: (SEASON_STOPS.dong.center - 0.02) / 0.96,
     rangeStart: SEASON_STOPS.dong.start,
     rangeEnd: 0.87,
@@ -226,9 +233,10 @@ export function RecapExperience({
     [data.chapters]
   );
 
-  // Live 3D vehicle & outfit (visitors can preview switches right in the 3D Intro diorama!)
+  // Live 3D vehicle, outfit & mythic story archetype
   const [activeVehicle, setActiveVehicle] = useState<VehicleType>(data.vehicle);
   const [activeOutfit, setActiveOutfit] = useState<OutfitType>(data.outfit);
+  const [archetype, setArchetype] = useState<JourneyArchetype>("lac-long");
   const [honkCount, setHonkCount] = useState<number>(0);
 
   // Experience lifecycle state
@@ -964,6 +972,8 @@ export function RecapExperience({
     () => data.chapters.find((c) => c.id === activeSeason),
     [activeSeason, data.chapters]
   );
+  const activeStoryAct = STORY_ACTS[activeSeason];
+  const activeArchetypeInfo = getArchetypeOption(archetype);
   const activeSeasonConfig = getSeasonConfig(activeSeason);
   const collectedRoadCount = ROAD_COLLECTIBLES.filter((c) =>
     collectedIds.includes(c.id)
@@ -1116,6 +1126,46 @@ export function RecapExperience({
                 })}
               </div>
 
+              {/* Mythic Journey Archetype Selector (Con Rồng Cháu Tiên) */}
+              <div className="flex flex-col items-center gap-1.5">
+                <span className="text-[11px] font-bold text-[#463F3A]">
+                  Chọn khí chất hành trình của bạn
+                </span>
+                <div
+                  role="group"
+                  aria-label="Chọn khí chất hành trình của bạn"
+                  className="flex flex-wrap items-center justify-center gap-2"
+                >
+                  {ARCHETYPE_OPTIONS.map((option) => {
+                    const selected = archetype === option.id;
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        onClick={() => setArchetype(option.id)}
+                        aria-pressed={selected}
+                        className={cn(
+                          "inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold backdrop-blur-xl transition-all",
+                          selected
+                            ? "border-[#E63946] bg-[#231F20] text-[#FFD166] shadow-[0_8px_24px_rgba(35,31,32,0.28)]"
+                            : "border-[#231F20]/12 bg-[#FFFBF0]/82 text-[#231F20] hover:bg-white"
+                        )}
+                      >
+                        <span>{option.label}</span>
+                        <span
+                          className={cn(
+                            "hidden sm:inline text-[11px] font-medium",
+                            selected ? "text-[#FFFBF0]/80" : "text-[#5C534E]"
+                          )}
+                        >
+                          — {option.tagline}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Primary Bouncy Launch CTA */}
               <motion.button
                 type="button"
@@ -1168,8 +1218,10 @@ export function RecapExperience({
                 {era === "2027"
                   ? "Xuân Đinh Mùi 2027"
                   : isAtPlaza
-                    ? "Quảng trường Trống Đồng"
-                    : activeChapterObj?.title || activeSeasonConfig.title}
+                    ? "Sân Vận Động Trống Đồng"
+                    : activeStoryAct.fullTitle ||
+                      activeChapterObj?.title ||
+                      activeSeasonConfig.title}
               </span>
               {era === "2026" && !isAtPlaza && (
                 <span className="hidden lg:inline shrink-0 text-[11px] font-medium text-[#5C534E]">
@@ -1282,6 +1334,15 @@ export function RecapExperience({
           </div>
         </header>
       )}
+
+      {/* ================= CINEMATIC 4-ACT STORYTELLING OVERLAY ================= */}
+      <StoryBeatOverlay
+        activeSeason={activeSeason}
+        progress={displayProgress}
+        archetype={archetype}
+        entered={hasEntered}
+        era={era}
+      />
 
       {/* ================= BOTTOM FLOATING GLASS JOURNEY DOCK (Era 2026) ================= */}
       {hasEntered && era === "2026" && (
@@ -1788,6 +1849,35 @@ export function RecapExperience({
                       </p>
                     </div>
                   )}
+
+                  {/* Archetype Special Blessing Seal */}
+                  <div className="mt-4 flex flex-col items-center gap-1.5">
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-bold",
+                        isDarkFrame
+                          ? "border-[#FFD166]/65 bg-[#FFD166]/16 text-[#FFD166]"
+                          : isCeramicFrame
+                            ? "border-[#1D4E89]/40 bg-[#1D4E89]/10 text-[#1D4E89]"
+                            : "border-[#C1121F]/35 bg-[#C1121F]/10 text-[#C1121F]"
+                      )}
+                    >
+                      <span aria-hidden="true">{activeArchetypeInfo.emoji}</span>
+                      <span>{activeArchetypeInfo.sealTitle}</span>
+                    </span>
+                    <p
+                      className={cn(
+                        "max-w-md text-xs italic leading-relaxed",
+                        isDarkFrame
+                          ? "text-[#F3D9A4]"
+                          : isCeramicFrame
+                            ? "text-[#16325B]/85"
+                            : "text-[#5C534E]"
+                      )}
+                    >
+                      {activeArchetypeInfo.prophecy}
+                    </p>
+                  </div>
 
                   {/* Optional Launched Manifest Badge */}
                   {trimmedManifest.length > 0 && (

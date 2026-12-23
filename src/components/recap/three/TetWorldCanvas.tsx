@@ -119,23 +119,23 @@ function CameraRig({
       scratch.desiredLook.copy(scratch.point);
       scratch.desiredLook.y += 1.15;
     } else if (era === "2027") {
-      // Giao Thừa Finale: elevated plaza frame tilted upward toward 3D Fireworks & Sky Lanterns
-      const swayX = reducedMotion ? 0 : Math.sin(elapsed * 0.18) * 1.9;
-      const swayY = reducedMotion ? 0 : Math.cos(elapsed * 0.14) * 0.45;
+      // Era 2027 Finale: sweeping wide shot cleanly inside the +Z Stadium entrance portal framing the Bowl + Oculus + 36m Pleated Fan + Fireworks
+      const swayX = reducedMotion ? 0 : Math.sin(elapsed * 0.16) * 2.1;
+      const swayY = reducedMotion ? 0 : Math.cos(elapsed * 0.13) * 0.35;
 
       scratch.desiredPos
         .copy(scratch.plazaOrigin)
-        .addScaledVector(scratch.plazaTangent, -14.8)
-        .addScaledVector(scratch.plazaRight, swayX + pointerX * 1.4);
-      scratch.desiredPos.y = scratch.plazaOrigin.y + 3.6 + swayY + pointerY * 0.6;
+        .addScaledVector(scratch.plazaTangent, -16.2)
+        .addScaledVector(scratch.plazaRight, swayX + pointerX * 1.3);
+      scratch.desiredPos.y = scratch.plazaOrigin.y + 4.4 + swayY + pointerY * 0.5;
 
       scratch.desiredLook
         .copy(scratch.plazaOrigin)
-        .addScaledVector(scratch.plazaTangent, 12.0)
-        .addScaledVector(scratch.plazaRight, pointerX * 2.2);
-      scratch.desiredLook.y = scratch.plazaOrigin.y + 11.4 + pointerY * 1.2;
+        .addScaledVector(scratch.plazaTangent, 11.0)
+        .addScaledVector(scratch.plazaRight, pointerX * 1.8);
+      scratch.desiredLook.y = scratch.plazaOrigin.y + 10.6 + pointerY * 1.0;
     } else {
-      // Era 2026 Driving + Smooth Transition into Trống Đồng Countdown Plaza
+      // Era 2026: 4-Act Film-Grade Camera Choreography (zero per-frame allocations)
       const t = Math.max(0.02, Math.min(0.98, progressRef.current));
       curve.getPointAt(t, scratch.point);
       curve.getTangentAt(t, scratch.tangent).normalize();
@@ -143,35 +143,90 @@ function CameraRig({
 
       const speedBoost = reducedMotion
         ? 0
-        : Math.min(1.6, Math.abs(velocityRef.current) * 0.08);
+        : Math.min(1.4, Math.abs(velocityRef.current) * 0.07);
 
-      // Chase camera slightly behind & above the vehicle
+      // Smooth Act transition weights along t:
+      // Act I (0.02..0.27): Low immersive colonnade glide
+      // Act II (0.27..0.50): Right-side framing looking diagonally left over Biển Đông & Dragon
+      // Act III (0.50..0.74): Left-side framing looking diagonally right over Shophouses, Citadel, Mountains & Chim Lạc
+      // Act IV (0.74..0.97): Rising cinematic crane shot revealing Trống Đồng Plaza & 36m Pleated Golden Fan
+      const w12 = smoothstep(0.24, 0.31, t);
+      const w23 = smoothstep(0.47, 0.54, t);
+      const w34 = smoothstep(0.71, 0.78, t);
+      const wCrane = smoothstep(0.74, 0.97, t);
+
+      // Blend camera rig parameters cleanly across Acts I -> II -> III -> IV
+      let backDist = THREE.MathUtils.lerp(7.4, 8.6, w12);
+      backDist = THREE.MathUtils.lerp(backDist, 8.5, w23);
+      backDist = THREE.MathUtils.lerp(
+        backDist,
+        THREE.MathUtils.lerp(8.4, 14.5, wCrane),
+        w34
+      );
+
+      let sideOffset = THREE.MathUtils.lerp(0.0, 2.4, w12);
+      sideOffset = THREE.MathUtils.lerp(sideOffset, -2.3, w23);
+      sideOffset = THREE.MathUtils.lerp(sideOffset, 0.0, w34);
+
+      let camHeight = THREE.MathUtils.lerp(2.65, 3.7, w12);
+      camHeight = THREE.MathUtils.lerp(camHeight, 3.5, w23);
+      camHeight = THREE.MathUtils.lerp(
+        camHeight,
+        THREE.MathUtils.lerp(3.6, 5.8, wCrane),
+        w34
+      );
+
+      let lookAhead = THREE.MathUtils.lerp(12.5, 11.2, w12);
+      lookAhead = THREE.MathUtils.lerp(lookAhead, 11.5, w23);
+      lookAhead = THREE.MathUtils.lerp(
+        lookAhead,
+        THREE.MathUtils.lerp(11.0, 14.0, wCrane),
+        w34
+      );
+
+      let lookSide = THREE.MathUtils.lerp(-0.35, -2.6, w12);
+      lookSide = THREE.MathUtils.lerp(lookSide, 2.6, w23);
+      lookSide = THREE.MathUtils.lerp(lookSide, 0.0, w34);
+
+      let lookHeight = THREE.MathUtils.lerp(1.65, 2.4, w12);
+      lookHeight = THREE.MathUtils.lerp(lookHeight, 2.5, w23);
+      lookHeight = THREE.MathUtils.lerp(
+        lookHeight,
+        THREE.MathUtils.lerp(2.2, 4.4, wCrane),
+        w34
+      );
+
+      // Keep pointer parallax subtle inside Act I arcade so camera never clips columns/lanterns
+      const pointerScale = THREE.MathUtils.lerp(0.55, 1.15, w12);
+
       scratch.drivePos
         .copy(scratch.point)
-        .addScaledVector(scratch.tangent, -(8.4 + speedBoost))
-        .addScaledVector(scratch.right, pointerX * 1.25);
-      scratch.drivePos.y = scratch.point.y + 3.45 + pointerY * 0.5;
+        .addScaledVector(scratch.tangent, -(backDist + speedBoost * (1 - w34 * 0.6)))
+        .addScaledVector(scratch.right, sideOffset + pointerX * pointerScale);
+      scratch.drivePos.y =
+        scratch.point.y + camHeight + pointerY * 0.42 * pointerScale;
 
       scratch.driveLook
         .copy(scratch.point)
-        .addScaledVector(scratch.tangent, 10.5)
-        .addScaledVector(scratch.right, pointerX * 0.8);
-      scratch.driveLook.y = scratch.point.y + 1.8 + pointerY * 0.35;
+        .addScaledVector(scratch.tangent, lookAhead)
+        .addScaledVector(scratch.right, lookSide + pointerX * 0.75);
+      scratch.driveLook.y = scratch.point.y + lookHeight + pointerY * 0.35;
 
-      // Blend smoothly into grand elevated plaza overlook as t approaches 0.90..0.97
+      // Blend smoothly into Sân Vận Động Trống Đồng portal overlook (cleanly under 8.35m entrance arch!)
       const plazaBlend = smoothstep(0.88, 0.97, t);
 
       if (plazaBlend > 0.001) {
         scratch.plazaPos
           .copy(scratch.plazaOrigin)
-          .addScaledVector(scratch.plazaTangent, -13.2)
-          .addScaledVector(scratch.plazaRight, 1.8 + pointerX * 1.3);
-        scratch.plazaPos.y = scratch.plazaOrigin.y + 6.4 + pointerY * 0.55;
+          .addScaledVector(scratch.plazaTangent, -14.8)
+          .addScaledVector(scratch.plazaRight, pointerX * 1.2);
+        scratch.plazaPos.y = scratch.plazaOrigin.y + 5.6 + pointerY * 0.45;
 
         scratch.plazaLook
           .copy(scratch.plazaOrigin)
-          .addScaledVector(scratch.plazaTangent, 2.0);
-        scratch.plazaLook.y = scratch.plazaOrigin.y + 1.9;
+          .addScaledVector(scratch.plazaTangent, 7.5)
+          .addScaledVector(scratch.plazaRight, pointerX * 0.8);
+        scratch.plazaLook.y = scratch.plazaOrigin.y + 4.8 + pointerY * 0.35;
 
         scratch.desiredPos.lerpVectors(
           scratch.drivePos,
@@ -197,7 +252,7 @@ function CameraRig({
       return;
     }
 
-    const damping = reducedMotion ? 8.0 : 4.2;
+    const damping = reducedMotion ? 8.0 : 3.4;
     const alpha = 1 - Math.exp(-damping * dt);
     camera.position.lerp(scratch.desiredPos, alpha);
     scratch.currentLook.lerp(scratch.desiredLook, alpha);

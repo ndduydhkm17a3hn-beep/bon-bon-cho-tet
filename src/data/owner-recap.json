@@ -4,20 +4,20 @@
   "outfit": "ao-dai",
   "cardFrame": "nang-som",
   "calligraphyWord": "An",
-  "introMessage": "Cùng lên xe bon bon nhìn lại 12 khoảnh khắc rực rỡ nhất năm Bính Ngọ 2026 trước khi đón Giao thừa Đinh Mùi 2027 nhé!",
-  "newYearWish": "Chúc năm mới Đinh Mùi 2027 bình an, khỏe mạnh, công việc hanh thông và mỗi ngày đều rực rỡ như nắng sớm chợ hoa ngày Tết. Cảm ơn vì đã đồng hành cùng nhau suốt một năm thật đẹp!",
+  "introMessage": "Theo dấu truyền thuyết Con Rồng Cháu Tiên, hãy cùng lên xe qua 4 hồi ký ức Bính Ngọ 2026 xuyên suốt Bắc – Trung – Nam: từ Thăng Long & Vịnh Hạ Long, qua Huế – Hải Vân – Đà Nẵng, lên non Tràng An – Sa Pa – Đà Lạt – Sài Gòn tới Sân Vận Động Trống Đồng đón Giao thừa 2027!",
+  "newYearWish": "Khép lại một năm Bính Ngọ đi trọn non sông Bắc – Trung – Nam như hành trình Rồng Tiên xuôi biển lên non, chúc bạn bước sang Đinh Mùi 2027 luôn giữ trọn hào khí bứt phá, tâm an giữa đời rộng và dù đi xa tới đâu vẫn luôn có mái nhà ấm áp đón về. Chúc Mừng Năm Mới!",
   "lockWishUntilNYE": false,
   "enableTrend2026": true,
   "chapters": [
     {
       "id": "xuan",
-      "title": "Chặng I: Mở bát rực rỡ",
-      "subtitle": "Nắng sớm đầu xuân, khai xe mở hội khắp phố phường",
+      "title": "Hồi I • Khai Xuân Bắc Bộ",
+      "subtitle": "Hoàng Thành Thăng Long, Hồ Gươm – Tháp Rùa, Chùa Một Cột đến Vịnh Hạ Long nơi Rồng đáp xuống",
       "moments": [
         {
           "id": "xuan-01",
           "imageUrl": "/owner-photos/sample-01.svg",
-          "caption": "Sáng Mùng 1 khai xe dạo phố cổ, nắng xuân dịu nhẹ và hoa đào nở hồng rực hai bên đường.",
+          "caption": "Sáng Mùng 1 vặn ga qua Hồ Gươm – Tháp Rùa và dáng sen Chùa Một Cột trong nắng xuân dịu nhẹ, cành đào phai rung rinh sau yên xe mở đầu một năm đầy hy vọng.",
           "takenAt": "2026-02-18T08:30:00+07:00",
           "sender": "Minh Khôi",
           "trendTag": "Peak thật sự"
@@ -25,7 +25,7 @@
         {
           "id": "xuan-02",
           "imageUrl": "/owner-photos/sample-02.svg",
-          "caption": "Mâm bánh chưng xanh, dưa hành và ấm trà sen nóng hổi cùng cả nhà chiều Mùng 3.",
+          "caption": "Ghé Đoan Môn Hoàng Thành Thăng Long chụp bộ ảnh áo dài đầu năm, rồi quây quần bên mâm bánh chưng xanh và ấm trà ướp sen Tây Hồ cùng gia đình.",
           "takenAt": "2026-02-20T15:15:00+07:00",
           "sender": "Gia đình",
           "trendTag": "Cổ điển, tôn trọng"
@@ -33,7 +33,7 @@
         {
           "id": "xuan-03",
           "imageUrl": "/owner-photos/sample-03.svg",
-          "caption": "Ghé Hoàng Thành Thăng Long chụp bộ ảnh áo dài đầu năm, trời trong xanh đến lạ.",
+          "caption": "Chuyến khai xuân ra Vịnh Hạ Long — nơi truyền thuyết Rồng thiêng đáp xuống giữa hàng nghìn đảo đá xanh biếc, thầm hứa với mình một năm Bính Ngọ bứt phá.",
           "takenAt": "2026-03-22T09:45:00+07:00",
           "sender": "Hội bạn thân",
           "trendTag": "Bá khí ngút trời"
@@ -42,13 +42,13 @@
     },
     {
       "id": "ha",
-      "title": "Chặng II: Hết ga cháy phố",
-      "subtitle": "Mùa hè rực nắng, cà phê ghế nhựa và những chuyến đi nhớ đời",
+      "title": "Hồi II • 50 Xuống Biển",
+      "subtitle": "Cưỡi sóng Lạc Long Quân qua Ngọ Môn Huế, Đèo Hải Vân, Cầu Rồng Đà Nẵng ra Biển Đông & Phú Quốc",
       "moments": [
         {
           "id": "ha-01",
           "imageUrl": "/owner-photos/sample-04.svg",
-          "caption": "Sáng cuối tuần ngồi ghế nhựa vỉa hè gọi ly cà phê phin sữa đá, tám chuyện quên giờ.",
+          "caption": "Sáng hè ghế nhựa vỉa hè bên Sông Hương, gọi ly cà phê phin sữa đá rồi ghé Ngọ Môn Kinh Thành Huế đón nắng vàng rực rỡ miền Trung.",
           "takenAt": "2026-05-24T08:10:00+07:00",
           "sender": "Minh Khôi",
           "trendTag": "Khá niche"
@@ -56,14 +56,14 @@
         {
           "id": "ha-02",
           "imageUrl": "/owner-photos/sample-05.svg",
-          "caption": "Chuyến roadtrip miền Trung ghé Ngọ Môn Huế, nắng vàng rực mà ảnh lên đẹp mê ly.",
+          "caption": "Vặn ga vượt Đèo Hải Vân mây phủ để kịp ngắm Cầu Rồng Đà Nẵng phun lửa rực trời đêm — cảm giác tự do lộng gió biển thật khó quên!",
           "takenAt": "2026-06-19T10:20:00+07:00",
           "sender": "Team Xê Dịch"
         },
         {
           "id": "ha-03",
           "imageUrl": "/owner-photos/sample-06.svg",
-          "caption": "Đêm đi bão mừng chiến thắng ASEAN Cup 2026, cờ đỏ rợp trời cả khu phố không ngủ!",
+          "caption": "Đêm đi bão mừng ASEAN Cup 2026 rồi phóng ra đón hoàng hôn Biển Đông – Phú Quốc, thấy hào khí Lạc Long chảy rần rật trong từng nhịp tim!",
           "takenAt": "2026-07-26T22:35:00+07:00",
           "sender": "Minh Khôi",
           "trendTag": "Đi bão 2026 🏆"
@@ -72,13 +72,13 @@
     },
     {
       "id": "thu",
-      "title": "Chặng III: Lượn phố chill hết nấc",
-      "subtitle": "Gió thu dịu nhẹ, đèn lồng rực sáng và những tối lượn phố",
+      "title": "Hồi III • 50 Lên Non",
+      "subtitle": "Cánh Hạc qua Tràng An Ninh Bình, Tây Bắc Sa Pa, Phố Cổ Hội An, cao nguyên Đà Lạt & Sài Gòn",
       "moments": [
         {
           "id": "thu-01",
           "imageUrl": "/owner-photos/sample-07.svg",
-          "caption": "Chiều thu ghé Phố Cổ Hội An lúc đèn lồng vừa lên sáng rực cả con ngõ nhỏ.",
+          "caption": "Sáng thu xuôi thuyền giữa non nước Tràng An Ninh Bình rồi ngược lên săn mây mùa lúa chín ruộng bậc thang Tây Bắc Sa Pa đẹp đến nghẹt thở.",
           "takenAt": "2026-09-12T18:20:00+07:00",
           "sender": "Minh Khôi",
           "trendTag": "Peak thật sự"
@@ -86,7 +86,7 @@
         {
           "id": "thu-02",
           "imageUrl": "/owner-photos/sample-08.svg",
-          "caption": "Tối rủ nhau đi đu concert hát khản cổ, đèn lightstick sáng như dải ngân hà.",
+          "caption": "Chiều dạo đèn lồng Phố Cổ Hội An, tối lên cao nguyên Đà Lạt nghe nhạc acoustic dưới rừng thông — những khoảnh khắc khiến tim mình dịu lại thật sâu.",
           "takenAt": "2026-10-04T21:10:00+07:00",
           "sender": "Hội bạn thân",
           "trendTag": "Bá khí ngút trời"
@@ -94,7 +94,7 @@
         {
           "id": "thu-03",
           "imageUrl": "/owner-photos/sample-09.svg",
-          "caption": "Hộp bánh cốm thơm lừng và cốc trà chanh vỉa hè giữa tiết trời thu 24 độ.",
+          "caption": "Ghé Sài Gòn lượn quanh chợ Bến Thành, hóng gió sông Bến Bạch Đằng và đu concert hết mình giữa rừng lightstick sáng như dải ngân hà.",
           "takenAt": "2026-10-25T16:40:00+07:00",
           "sender": "Minh Khôi",
           "trendTag": "Lò vi sóng"
@@ -103,13 +103,13 @@
     },
     {
       "id": "dong",
-      "title": "Chặng IV: Chở Tết về nhà",
-      "subtitle": "Chợ hoa 29 Tết rộn ràng, gom trọn yêu thương đón Giao thừa",
+      "title": "Hồi IV • Quy Hội Sân Vận Động Trống Đồng",
+      "subtitle": "Từ Đền Hùng Phong Châu & chợ hoa 29 Tết ba miền, Rồng Tiên Bắc–Trung–Nam hội tụ đón Giao thừa 2027",
       "moments": [
         {
           "id": "dong-01",
           "imageUrl": "/owner-photos/sample-10.svg",
-          "caption": "Sáng se lạnh làm bát phở bò tái chín nóng hổi trước khi chạy deadline cuối năm.",
+          "caption": "Cuối năm về thăm đất Tổ Đền Hùng Phong Châu – Phú Thọ, dâng nén hương tri ân nguồn cội rồi thưởng thức bát phở nóng giữa sáng đông se lạnh.",
           "takenAt": "2026-12-06T07:45:00+07:00",
           "sender": "Minh Khôi",
           "trendTag": "Hỏi AI chưa?"
@@ -117,7 +117,7 @@
         {
           "id": "dong-02",
           "imageUrl": "/owner-photos/sample-11.svg",
-          "caption": "Đi làng gốm Bát Tràng chọn chiếc bình men lam vẽ tay về chưng hoa đào đón Tết.",
+          "caption": "Từ làng gốm Bát Tràng, vườn đào Nhật Tân Hà Nội đến trên bến dưới thuyền chợ hoa Bến Bình Đông Sài Gòn — khắp ba miền đều rộn ràng sắc Tết!",
           "takenAt": "2027-01-24T14:30:00+07:00",
           "sender": "Gia đình",
           "trendTag": "Cổ điển, tôn trọng"
@@ -125,7 +125,7 @@
         {
           "id": "dong-03",
           "imageUrl": "/owner-photos/sample-12.svg",
-          "caption": "Chiều 29 Tết chở cành đào Nhật Tân bon bon về nhà, không khí Giao thừa đã sát bên rồi!",
+          "caption": "Chiều 29 Tết tiến vào Sân Vận Động Trống Đồng rực sáng ánh vàng — Rồng Tiên Bắc–Trung–Nam quy hội, sẵn sàng đếm ngược đón Giao thừa Đinh Mùi 2027!",
           "takenAt": "2027-02-05T16:50:00+07:00",
           "sender": "Minh Khôi",
           "trendTag": "Peak thật sự"
