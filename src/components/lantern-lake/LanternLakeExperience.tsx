@@ -742,6 +742,7 @@ export function LanternLakeExperience({
       if (e) e.preventDefault();
       const trimmed = wishText.trim();
       setWishLaunchId((prev) => prev + 1);
+      setWishText("");
       audioManager.playSfx("collect-ting");
       if (trimmed.length > 0) {
         setLaunchedWish(trimmed);
@@ -891,6 +892,19 @@ export function LanternLakeExperience({
 
   const isAtNyeSanctuary =
     hasEntered && era === "2026" && displayProgress >= 0.9;
+  const showCountdownModal = isAtNyeSanctuary && !nyeDrawerDismissed;
+  const showFloatingCaption =
+    hasEntered &&
+    era === "2026" &&
+    displayProgress < 0.86 &&
+    !showCountdownModal &&
+    !isAlbumOpen &&
+    !inspectedMoment &&
+    !isLuckyDrawOpen &&
+    climaxSecond === null &&
+    Boolean(focusedMoment);
+  const activeTimelineWaypoint: SeasonId | "nye" =
+    displayProgress >= 0.9 ? "nye" : focusedSeason;
   const isAfterNYE = timeRemaining?.isAfterNYE ?? false;
   const hasHiddenEgg = collectedIds.includes("quat-giay-to-he");
   const isDarkFrame = activeFrame === "son-mai";
@@ -973,25 +987,29 @@ export function LanternLakeExperience({
               )}
             </div>
 
-            {/* Center Editorial Title Lockup */}
+            {/* Center Editorial Title Lockup with soft obsidian radial scrim for crisp legibility over bokeh & water glint */}
             <div className="pointer-events-auto relative z-10 flex max-w-xl flex-col items-center">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-12 -inset-y-10 -z-10 rounded-[48px] bg-[radial-gradient(ellipse_at_center,rgba(7,6,13,0.78)_0%,rgba(7,6,13,0.44)_58%,transparent_100%)]"
+              />
               <div
                 aria-hidden="true"
                 className="mb-4 h-px w-20 bg-gradient-to-r from-transparent via-[#FFD166]/80 to-transparent"
               />
-              <p className="font-mono text-[11px] sm:text-xs font-medium tracking-[0.28em] text-[#FFD166]/90">
+              <p className="font-mono text-[11px] sm:text-xs font-medium tracking-[0.28em] text-[#FFD166]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
                 BÍNH NGỌ 2026 — ĐINH MÙI 2027
               </p>
 
-              <h1 className="mt-4 font-calligraphy text-5xl sm:text-7xl font-bold leading-tight text-[#FFD166] drop-shadow-[0_6px_32px_rgba(255,209,102,0.32)]">
+              <h1 className="mt-4 font-calligraphy text-5xl sm:text-7xl font-bold leading-tight text-[#FFD166] drop-shadow-[0_6px_32px_rgba(0,0,0,0.85)]">
                 Đêm Hội Hoa Đăng
               </h1>
 
-              <p className="mt-3 text-sm sm:text-base font-medium tracking-wide text-[#FFF8EC]/85">
+              <p className="mt-3 text-sm sm:text-base font-medium tracking-wide text-[#FFF8EC]/95 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
                 Ký ức của {data.ownerName}
               </p>
 
-              <p className="mt-4 max-w-lg text-xs sm:text-sm font-normal leading-relaxed text-[#FFF8EC]/68">
+              <p className="mt-4 max-w-lg text-xs sm:text-sm font-normal leading-relaxed text-[#FFF8EC]/85 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
                 {data.introMessage}
               </p>
             </div>
@@ -1074,10 +1092,11 @@ export function LanternLakeExperience({
 
               <Link
                 href="/create"
-                className="hidden sm:inline-flex items-center gap-1.5 hover:text-[#FFD166] transition-colors"
+                className="inline-flex items-center gap-1 rounded-full border border-[#FFD166]/35 bg-[#FFD166]/10 px-2.5 py-1 text-[11px] sm:text-xs sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 text-[#FFD166] sm:text-[#FFF8EC]/80 hover:text-[#FFD166] transition-colors"
               >
-                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Tạo bản mới</span>
+                <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="sm:hidden">Tạo</span>
+                <span className="hidden sm:inline">Tạo bản mới</span>
               </Link>
 
               {era === "2026" ? (
@@ -1118,12 +1137,9 @@ export function LanternLakeExperience({
         </header>
       )}
 
-      {/* ================= WHISPER-QUIET LOWER-THIRD EDITORIAL CAPTION (Era 2026, progress < 0.90) ================= */}
+      {/* ================= WHISPER-QUIET LOWER-THIRD EDITORIAL CAPTION (Era 2026, hidden whenever any modal/overlay is open) ================= */}
       <AnimatePresence mode="wait">
-        {hasEntered &&
-          era === "2026" &&
-          !isAtNyeSanctuary &&
-          focusedMoment && (
+        {showFloatingCaption && focusedMoment && (
             <motion.div
               key={focusedMoment.id}
               initial={
@@ -1179,15 +1195,10 @@ export function LanternLakeExperience({
           aria-label="Tiến độ hành trình trên Hồ Gương"
           className="pointer-events-auto fixed inset-x-5 sm:inset-x-10 bottom-4 sm:bottom-5 z-40 mx-auto max-w-2xl"
         >
-          {/* 5 Delicate Glowing Waypoint Dots */}
+          {/* 5 Delicate Glowing Waypoint Dots — 100% synced with Header active season */}
           <div className="mb-2 flex items-center justify-between gap-2">
             {waypointStops.map((wp, idx) => {
-              const nextStop = waypointStops[idx + 1];
-              const isActive =
-                wp.id === "nye"
-                  ? displayProgress >= 0.9
-                  : displayProgress >= wp.t - 0.05 &&
-                    (!nextStop || displayProgress < nextStop.t - 0.04);
+              const isActive = activeTimelineWaypoint === wp.id;
 
               return (
                 <button
@@ -1231,7 +1242,7 @@ export function LanternLakeExperience({
 
       {/* ================= TRẠM GIAO THỪA (progress >= 0.90, Era 2026) ================= */}
       <AnimatePresence>
-        {isAtNyeSanctuary && !nyeDrawerDismissed && (
+        {showCountdownModal && (
           <motion.section
             key="lantern-nye-sanctuary"
             data-lake-panel="true"
@@ -1273,9 +1284,14 @@ export function LanternLakeExperience({
                 </h2>
                 <p className="text-xs text-[#FFF8EC]/70">
                   {stats.totalMoments} khoảnh khắc đã trôi qua mặt Hồ Gương
-                  {stats.busiestMonthLabel
-                    ? ` • Rực rỡ nhất vào ${stats.busiestMonthLabel}`
-                    : ""}
+                  {stats.busiestMonthLabel && (
+                    <>
+                      {" • Rực rỡ nhất vào "}
+                      <span className="whitespace-nowrap font-medium text-[#FFD166]/90">
+                        {stats.busiestMonthLabel}
+                      </span>
+                    </>
+                  )}
                 </p>
               </div>
 
@@ -1825,7 +1841,7 @@ export function LanternLakeExperience({
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
                 <div>
                   <h2 className="font-display text-lg sm:text-xl font-bold text-[#FFD166]">
-                    Triển lãm ký ức ({stats.totalMoments} ảnh)
+                    {`Triển lãm ký ức (${allMoments.length} ảnh)`}
                   </h2>
                   <p className="text-xs text-[#FFF8EC]/58">
                     Chọn ảnh để trôi đến ngay trên Hồ Gương hoặc mở Slideshow
@@ -1857,7 +1873,7 @@ export function LanternLakeExperience({
                         : "bg-white/6 text-[#FFF8EC]/70 hover:bg-white/12"
                     )}
                   >
-                    Tất cả ({allMoments.length})
+                    {`Tất cả (${allMoments.length})`}
                   </button>
                   {data.chapters.map((ch) => (
                     <button
@@ -1874,8 +1890,7 @@ export function LanternLakeExperience({
                           : "bg-white/6 text-[#FFF8EC]/70 hover:bg-white/12"
                       )}
                     >
-                      {SEASON_DISPLAY[ch.id].replace("Mùa ", "")} (
-                      {ch.moments.length})
+                      {`${SEASON_DISPLAY[ch.id].replace("Mùa ", "")} (${ch.moments.length})`}
                     </button>
                   ))}
                 </div>

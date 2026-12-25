@@ -14,9 +14,9 @@ import { RecapDataSchema } from "@/types/recap";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Tạo chuyến xe Tết của riêng bạn — Bon Bon Chở Tết",
+  title: "Tạo ký ức Tết của riêng bạn",
   description:
-    "Xưởng tạo Recap Bính Ngọ 2026 & thiệp đếm ngược Giao thừa Đinh Mùi 2027 với Locket hoặc ảnh từ máy.",
+    "Xưởng tạo ký ức Đêm Hội Hoa Đăng Bính Ngọ 2026 & thiệp đếm ngược Giao thừa Đinh Mùi 2027 từ ảnh trên máy hoặc Locket.",
 };
 
 export default async function CreatePage() {

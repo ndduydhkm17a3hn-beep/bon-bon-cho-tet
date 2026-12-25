@@ -95,7 +95,8 @@ export function LakeFireworks3D({
   isMobile,
   reducedMotion,
 }: LakeFireworks3DProps) {
-  const poolSize = isMobile ? 1200 : 2800;
+  // Fixed GPU-light particle pool so resizing across breakpoints never resets active bursts
+  const poolSize = 1800;
   const centerZRef = useRef(centerZ);
   centerZRef.current = centerZ;
 

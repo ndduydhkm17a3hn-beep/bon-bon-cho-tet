@@ -344,13 +344,17 @@ export function PhotoInspectorModal({
                   <div
                     onClick={handleToggleFlip}
                     role="button"
-                    tabIndex={0}
+                    tabIndex={isFlipped ? -1 : 0}
+                    aria-hidden={isFlipped}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter") handleToggleFlip();
+                      if (!isFlipped && e.key === "Enter") handleToggleFlip();
                     }}
-                    aria-label="Chạm để lật mặt sau xem lời ghi chú"
+                    aria-label="Chạm ảnh để lật mặt sau xem lời ghi chú"
                     style={{ backfaceVisibility: "hidden" }}
-                    className="absolute inset-0 flex cursor-pointer flex-col rounded-[28px] border border-[#FFB703]/45 bg-[#FFFBF0]/97 p-3 sm:p-4 text-[#231F20] shadow-[0_28px_72px_rgba(8,4,24,0.55)]"
+                    className={cn(
+                      "absolute inset-0 flex flex-col rounded-[28px] border border-[#FFB703]/45 bg-[#FFFBF0]/97 p-3 sm:p-4 text-[#231F20] shadow-[0_28px_72px_rgba(8,4,24,0.55)]",
+                      isFlipped ? "pointer-events-none" : "cursor-pointer"
+                    )}
                   >
                     <div className="relative flex-1 min-h-0 w-full overflow-hidden rounded-[20px] bg-[#161028]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -362,7 +366,7 @@ export function PhotoInspectorModal({
                     </div>
 
                     <div className="mt-3 flex shrink-0 flex-col gap-1.5 px-1">
-                      <p className="line-clamp-2 text-sm sm:text-base font-semibold leading-snug text-[#231F20]">
+                      <p className="line-clamp-4 text-xs sm:text-sm font-semibold leading-snug text-[#231F20]">
                         {moment.caption ||
                           "Khoảnh khắc đẹp trong năm Bính Ngọ 2026"}
                       </p>
@@ -371,41 +375,39 @@ export function PhotoInspectorModal({
                         <span className="font-mono tabular-nums">
                           {formattedDate}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 font-semibold text-[#E63946]">
-                          {isHiddenEgg && !isHiddenEggCollected && (
+                        {isHiddenEgg && !isHiddenEggCollected && (
+                          <span className="inline-flex items-center gap-1.5 font-semibold text-[#E63946]">
                             <span
                               className="h-2 w-2 rounded-full bg-[#FFB703] animate-ping"
                               aria-hidden="true"
                             />
-                          )}
-                          <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Lật mặt sau</span>
-                        </span>
+                            <span>Có báu vật ẩn</span>
+                          </span>
+                        )}
                       </div>
                     </div>
                   </div>
 
                   {/* ================= BACK FACE: FULL STORY & HIDDEN EGG ================= */}
                   <div
+                    aria-hidden={!isFlipped}
                     style={{
                       backfaceVisibility: "hidden",
                       transform: "rotateY(180deg)",
                     }}
-                    className="absolute inset-0 flex flex-col justify-between rounded-[28px] border border-[#FFB703]/45 bg-gradient-to-br from-[#FFFDF7] via-[#FFF6E5] to-[#FFEFD0] p-5 sm:p-7 text-[#231F20] shadow-[0_28px_72px_rgba(8,4,24,0.55)]"
+                    className={cn(
+                      "absolute inset-0 flex flex-col justify-between rounded-[28px] border border-[#FFB703]/45 bg-gradient-to-br from-[#FFFDF7] via-[#FFF6E5] to-[#FFEFD0] p-5 sm:p-7 text-[#231F20] shadow-[0_28px_72px_rgba(8,4,24,0.55)]",
+                      !isFlipped && "pointer-events-none"
+                    )}
                   >
                     <div className="space-y-4 overflow-y-auto pr-1">
                       <div className="flex items-center justify-between gap-2 border-b border-[#231F20]/10 pb-3">
                         <span className="text-xs sm:text-sm font-bold text-[#E63946]">
                           {seasonConfig?.title}
                         </span>
-                        <button
-                          type="button"
-                          onClick={handleToggleFlip}
-                          className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[#231F20]/8 px-3 py-1 text-xs font-semibold text-[#231F20] hover:bg-[#231F20]/15 transition-colors"
-                        >
-                          <RotateCw className="h-3 w-3" aria-hidden="true" />
-                          <span>Xem ảnh</span>
-                        </button>
+                        <span className="font-mono text-[11px] font-medium text-[#5C534E] tabular-nums">
+                          Ghi chú kỷ niệm
+                        </span>
                       </div>
 
                       <p className="whitespace-pre-line text-base sm:text-lg font-medium leading-relaxed text-[#231F20]">
@@ -455,6 +457,7 @@ export function PhotoInspectorModal({
                           ) : (
                             <motion.button
                               type="button"
+                              tabIndex={isFlipped ? 0 : -1}
                               onClick={onCollectHiddenEgg}
                               whileHover={
                                 prefersReducedMotion ? undefined : { scale: 1.02 }
@@ -470,17 +473,6 @@ export function PhotoInspectorModal({
                           )}
                         </div>
                       )}
-                    </div>
-
-                    <div className="pt-3 text-center">
-                      <button
-                        type="button"
-                        onClick={handleToggleFlip}
-                        className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#5C534E] hover:text-[#231F20] transition-colors"
-                      >
-                        <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Chạm để lật lại mặt ảnh</span>
-                      </button>
                     </div>
                   </div>
                 </motion.div>
@@ -527,10 +519,11 @@ export function PhotoInspectorModal({
               <button
                 type="button"
                 onClick={handleToggleFlip}
+                aria-pressed={isFlipped}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-white/14 px-4 py-2 text-xs font-semibold text-[#FFFBF0] backdrop-blur-md hover:bg-white/24 transition-colors"
               >
                 <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{isFlipped ? "Xem mặt ảnh" : "Lật xem ghi chú"}</span>
+                <span>{isFlipped ? "Quay lại ảnh" : "Xem ghi chú"}</span>
               </button>
 
               <button

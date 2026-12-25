@@ -42,7 +42,18 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
   return outputArray;
 }
 
-export function PushSubscribeButton({
+export function PushSubscribeButton(props: PushSubscribeButtonProps) {
+  const hasVapidKey = Boolean(
+    process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY?.trim()
+  );
+  if (!hasVapidKey) {
+    return null;
+  }
+
+  return <PushSubscribeButtonInner {...props} />;
+}
+
+function PushSubscribeButtonInner({
   recapSlug = "home",
   className,
 }: PushSubscribeButtonProps) {

@@ -37,20 +37,25 @@ const fontMono = JetBrains_Mono({
 });
 
 function resolveSiteUrl(): URL {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (raw) {
-    try {
-      return new URL(raw);
-    } catch {
-      // Fallback below
-    }
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "https://bon-bon-cho-tet.vercel.app");
+
+  try {
+    return new URL(siteUrl);
+  } catch {
+    return new URL("https://bon-bon-cho-tet.vercel.app");
   }
-  return new URL("http://localhost:3000");
 }
 
-const SITE_TITLE = "Bon Bon Chở Tết — Recap Bính Ngọ 2026 → Đinh Mùi 2027";
+const SITE_TITLE =
+  "Bon Bon Chở Tết — Đêm Hội Hoa Đăng trên Hồ Gương (2026 → 2027)";
 const SITE_DESCRIPTION =
-  "Hành trình nhìn lại năm Bính Ngọ 2026 và đếm ngược đón Giao thừa Đinh Mùi 2027 theo phong cách Chợ Hoa Nắng Sớm Việt Nam.";
+  "Hành trình Đêm Hội Hoa Đăng trên Hồ Gương nhìn lại bốn mùa ký ức năm Bính Ngọ 2026 và đếm ngược đón pháo hoa Giao thừa Đinh Mùi 2027.";
 
 export const metadata: Metadata = {
   metadataBase: resolveSiteUrl(),
@@ -74,7 +79,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "Chở Tết 2027",
-    statusBarStyle: "default",
+    statusBarStyle: "black-translucent",
   },
   openGraph: {
     type: "website",
@@ -92,7 +97,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFFBF0",
+  themeColor: "#07060D",
   width: "device-width",
   initialScale: 1,
 };

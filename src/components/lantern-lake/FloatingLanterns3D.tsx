@@ -25,8 +25,9 @@ export function FloatingLanterns3D({
   reducedMotion,
   wishLaunchId,
 }: FloatingLanterns3DProps) {
-  const lotusCount = isMobile ? 75 : 150;
-  const skyLanternCount = isMobile ? 30 : 65;
+  // Fixed crisp GPU-light counts so crossing 768px on resize never rebuilds instanced buffers
+  const lotusCount = 96;
+  const skyLanternCount = 42;
 
   const lotusPetalsRef = useRef<THREE.InstancedMesh | null>(null);
   const lotusCoresRef = useRef<THREE.InstancedMesh | null>(null);

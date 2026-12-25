@@ -1,13 +1,13 @@
 {
-  "name": "Bon Bon Chở Tết — Recap Bính Ngọ 2026",
+  "name": "Bon Bon Chở Tết — Đêm Hội Hoa Đăng trên Hồ Gương",
   "short_name": "Chở Tết 2027",
-  "description": "Hành trình nhìn lại năm Bính Ngọ 2026 và đếm ngược đón Giao thừa Đinh Mùi 2027 theo phong cách Chợ Hoa Nắng Sớm Việt Nam.",
+  "description": "Hành trình Đêm Hội Hoa Đăng trên Hồ Gương nhìn lại bốn mùa ký ức năm Bính Ngọ 2026 và đếm ngược đón pháo hoa Giao thừa Đinh Mùi 2027.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FFFBF0",
-  "theme_color": "#FFFBF0",
+  "background_color": "#07060D",
+  "theme_color": "#07060D",
   "lang": "vi",
   "icons": [
     {

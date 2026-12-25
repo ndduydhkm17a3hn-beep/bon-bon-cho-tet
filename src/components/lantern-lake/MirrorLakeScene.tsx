@@ -88,11 +88,9 @@ const CINEMA_35MM_SHADER = {
 };
 
 function CinemaPostProcessing({
-  isMobile,
   era,
   reducedMotion,
 }: {
-  isMobile: boolean;
   era: "2026" | "2027";
   reducedMotion: boolean;
 }) {
@@ -100,15 +98,16 @@ function CinemaPostProcessing({
   const eraRef = useRef(era);
   eraRef.current = era;
 
+  // Created once per WebGL context (NEVER torn down on window resize or mobile breakpoint toggle)
   const pipeline = useMemo(() => {
-    const dpr = Math.min(gl.getPixelRatio(), isMobile ? 1.5 : 2);
+    const dpr = Math.min(gl.getPixelRatio(), 1.5);
     const rtWidth = Math.max(1, Math.floor(size.width * dpr));
     const rtHeight = Math.max(1, Math.floor(size.height * dpr));
 
     // HalfFloat render target preserves true HDR brightness (> 1.0) for selective optical bloom
     const renderTarget = new THREE.WebGLRenderTarget(rtWidth, rtHeight, {
       type: THREE.HalfFloatType,
-      samples: isMobile ? 0 : 2,
+      samples: 0,
     });
 
     const composer = new EffectComposer(gl, renderTarget);
@@ -124,7 +123,7 @@ function CinemaPostProcessing({
     );
 
     const filmPass = new ShaderPass(CINEMA_35MM_SHADER);
-    filmPass.uniforms.uGrainIntensity.value = isMobile ? 0.01 : 0.014;
+    filmPass.uniforms.uGrainIntensity.value = 0.012;
     filmPass.uniforms.uVignetteStrength.value = 0.36;
 
     const outputPass = new OutputPass();
@@ -136,14 +135,14 @@ function CinemaPostProcessing({
 
     return { renderTarget, composer, renderPass, bloomPass, filmPass, outputPass };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gl, scene, camera, isMobile]);
+  }, [gl, scene, camera]);
 
   useEffect(() => {
-    const dpr = Math.min(gl.getPixelRatio(), isMobile ? 1.5 : 2);
+    const dpr = Math.min(gl.getPixelRatio(), 1.5);
     pipeline.composer.setPixelRatio(dpr);
     pipeline.composer.setSize(size.width, size.height);
     pipeline.bloomPass.setSize(size.width, size.height);
-  }, [gl, isMobile, pipeline, size.width, size.height]);
+  }, [gl, pipeline, size.width, size.height]);
 
   useEffect(() => {
     return () => {
@@ -617,10 +616,12 @@ const COLOR_2027_RING = new THREE.Color("#D97A42");
 
 function GoldenSunRingMonument({
   z,
+  entered,
   era,
   reducedMotion,
 }: {
   z: number;
+  entered: boolean;
   era: "2026" | "2027";
   reducedMotion: boolean;
 }) {
@@ -642,7 +643,10 @@ function GoldenSunRingMonument({
     }
 
     if (ringMatRef.current) {
-      const pulse = is2027
+      // Dim subtly during Opening Curtain (!entered) so the ring never competes with Intro title
+      const pulse = !entered
+        ? 0.22
+        : is2027
         ? 0.85 + Math.sin(elapsed * 2.0) * 0.12
         : 0.45 + Math.sin(elapsed * 1.1) * 0.05;
       ringMatRef.current.emissiveIntensity = THREE.MathUtils.lerp(
@@ -657,7 +661,7 @@ function GoldenSunRingMonument({
     }
 
     if (auraLightRef.current) {
-      auraLightRef.current.intensity = is2027 ? 32 : 16;
+      auraLightRef.current.intensity = !entered ? 6 : is2027 ? 32 : 16;
     }
   });
 
@@ -833,15 +837,16 @@ function LakeEnvironmentAndCamera({
     }
 
     if (!entered) {
-      // Uncluttered serene view over Mirror Lake & floating lanterns (well back at z = +10)
-      const breatheY = reducedMotion ? 0 : Math.sin(elapsed * 0.5) * 0.1;
-      const swayX = reducedMotion ? 0 : Math.sin(elapsed * 0.22) * 0.5;
+      // Uncluttered serene view over Mirror Lake & floating lanterns; shift look slightly down/sideways
+      // so the distant ring & bokeh orbs never sit directly behind the centered Intro heading
+      const breatheY = reducedMotion ? 0 : Math.sin(elapsed * 0.5) * 0.09;
+      const swayX = reducedMotion ? 0 : Math.sin(elapsed * 0.22) * 0.45;
       scratch.desiredPos.set(
-        swayX + pointerX * 0.75,
-        2.35 + breatheY + pointerY * 0.22,
+        swayX + pointerX * 0.7,
+        2.35 + breatheY + pointerY * 0.2,
         10.0
       );
-      scratch.desiredLook.set(pointerX * 1.2, 2.3 + pointerY * 0.35, -36.0);
+      scratch.desiredLook.set(-2.2 + pointerX * 1.1, 1.15 + pointerY * 0.3, -36.0);
     } else if (era === "2027") {
       const swayX = reducedMotion ? 0 : Math.sin(elapsed * 0.16) * 0.9;
       scratch.desiredPos.set(
@@ -939,7 +944,7 @@ function LakeEnvironmentAndCamera({
         <planeGeometry args={[260, 260]} />
         <MeshReflectorMaterial
           blur={[180, 60]}
-          resolution={isMobile ? 256 : 512}
+          resolution={320}
           mixBlur={1.1}
           mixStrength={2.2}
           roughness={0.14}
@@ -977,6 +982,7 @@ function LakeEnvironmentAndCamera({
       {/* Mist-Veiled Antique-Bronze Horizon Monument */}
       <GoldenSunRingMonument
         z={endZ}
+        entered={entered}
         era={era}
         reducedMotion={reducedMotion}
       />
@@ -992,7 +998,6 @@ function LakeEnvironmentAndCamera({
 
       {/* 35mm Cinema Post-Processing Pipeline (UnrealBloom + Film Grain + Optical Vignette) */}
       <CinemaPostProcessing
-        isMobile={isMobile}
         era={era}
         reducedMotion={reducedMotion}
       />
@@ -1051,6 +1056,16 @@ function MirrorLakeFallback() {
    MAIN EXPORT: MirrorLakeScene
    ========================================================================= */
 
+// Stable Canvas prop references so viewport resize NEVER remounts WebGL or resets camera/state
+const CANVAS_DPR: [number, number] = [1, 1.5];
+const CANVAS_GL = {
+  antialias: true,
+  powerPreference: "high-performance" as const,
+  toneMapping: THREE.ACESFilmicToneMapping,
+  toneMappingExposure: 1.02,
+};
+const CANVAS_CAMERA = { fov: 48, near: 0.2, far: 320 };
+
 export function MirrorLakeScene({
   moments,
   entered,
@@ -1104,14 +1119,9 @@ export function MirrorLakeScene({
     <WebGLErrorBoundary>
       <div className="fixed inset-0 z-0 h-full w-full select-none bg-[#06060C]">
         <Canvas
-          dpr={isMobile ? [1, 1.5] : [1, 2]}
-          gl={{
-            antialias: true,
-            powerPreference: "high-performance",
-            toneMapping: THREE.ACESFilmicToneMapping,
-            toneMappingExposure: 1.02,
-          }}
-          camera={{ fov: 48, near: 0.2, far: 320 }}
+          dpr={CANVAS_DPR}
+          gl={CANVAS_GL}
+          camera={CANVAS_CAMERA}
           onPointerMissed={handlePointerMissed}
           onCreated={({ gl }) => {
             const canvas = gl.domElement;

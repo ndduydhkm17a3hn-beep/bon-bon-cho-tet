@@ -24,7 +24,7 @@
         },
         {
           "id": "xuan-02",
-          "imageUrl": "/owner-photos/film-dong.jpg",
+          "imageUrl": "/owner-photos/film-xuan-doan-mon.jpg",
           "caption": "Ghé Đoan Môn Hoàng Thành Thăng Long chụp bộ ảnh áo dài đầu năm, rồi quây quần bên mâm bánh chưng xanh và ấm trà ướp sen Tây Hồ cùng gia đình.",
           "takenAt": "2026-02-20T15:15:00+07:00",
           "sender": "Gia đình",
@@ -32,7 +32,7 @@
         },
         {
           "id": "xuan-03",
-          "imageUrl": "/owner-photos/film-xuan.jpg",
+          "imageUrl": "/owner-photos/film-xuan-ha-long.jpg",
           "caption": "Chuyến khai xuân ra Vịnh Hạ Long — nơi truyền thuyết Rồng thiêng đáp xuống giữa hàng nghìn đảo đá xanh biếc, thầm hứa với mình một năm Bính Ngọ bứt phá.",
           "takenAt": "2026-03-22T09:45:00+07:00",
           "sender": "Hội bạn thân",
@@ -55,14 +55,14 @@
         },
         {
           "id": "ha-02",
-          "imageUrl": "/owner-photos/film-thu.jpg",
+          "imageUrl": "/owner-photos/film-ha-cau-rong.jpg",
           "caption": "Vặn ga vượt Đèo Hải Vân mây phủ để kịp ngắm Cầu Rồng Đà Nẵng phun lửa rực trời đêm — cảm giác tự do lộng gió biển thật khó quên!",
           "takenAt": "2026-06-19T10:20:00+07:00",
           "sender": "Team Xê Dịch"
         },
         {
           "id": "ha-03",
-          "imageUrl": "/owner-photos/film-ha.jpg",
+          "imageUrl": "/owner-photos/film-ha-phu-quoc.jpg",
           "caption": "Đêm đi bão mừng ASEAN Cup 2026 rồi phóng ra đón hoàng hôn Biển Đông – Phú Quốc, thấy hào khí Lạc Long chảy rần rật trong từng nhịp tim!",
           "takenAt": "2026-07-26T22:35:00+07:00",
           "sender": "Minh Khôi",
@@ -77,7 +77,7 @@
       "moments": [
         {
           "id": "thu-01",
-          "imageUrl": "/owner-photos/film-thu.jpg",
+          "imageUrl": "/owner-photos/film-thu-sapa.jpg",
           "caption": "Sáng thu xuôi thuyền giữa non nước Tràng An Ninh Bình rồi ngược lên săn mây mùa lúa chín ruộng bậc thang Tây Bắc Sa Pa đẹp đến nghẹt thở.",
           "takenAt": "2026-09-12T18:20:00+07:00",
           "sender": "Minh Khôi",
@@ -93,7 +93,7 @@
         },
         {
           "id": "thu-03",
-          "imageUrl": "/owner-photos/film-ha.jpg",
+          "imageUrl": "/owner-photos/film-thu-saigon.jpg",
           "caption": "Ghé Sài Gòn lượn quanh chợ Bến Thành, hóng gió sông Bến Bạch Đằng và đu concert hết mình giữa rừng lightstick sáng như dải ngân hà.",
           "takenAt": "2026-10-25T16:40:00+07:00",
           "sender": "Minh Khôi",
@@ -108,7 +108,7 @@
       "moments": [
         {
           "id": "dong-01",
-          "imageUrl": "/owner-photos/film-dong.jpg",
+          "imageUrl": "/owner-photos/film-dong-pho.jpg",
           "caption": "Cuối năm về thăm đất Tổ Đền Hùng Phong Châu – Phú Thọ, dâng nén hương tri ân nguồn cội rồi thưởng thức bát phở nóng giữa sáng đông se lạnh.",
           "takenAt": "2026-12-06T07:45:00+07:00",
           "sender": "Minh Khôi",
@@ -116,7 +116,7 @@
         },
         {
           "id": "dong-02",
-          "imageUrl": "/owner-photos/film-xuan.jpg",
+          "imageUrl": "/owner-photos/film-dong-battrang.jpg",
           "caption": "Từ làng gốm Bát Tràng, vườn đào Nhật Tân Hà Nội đến trên bến dưới thuyền chợ hoa Bến Bình Đông Sài Gòn — khắp ba miền đều rộn ràng sắc Tết!",
           "takenAt": "2027-01-24T14:30:00+07:00",
           "sender": "Gia đình",
